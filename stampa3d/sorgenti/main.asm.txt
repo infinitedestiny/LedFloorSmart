@@ -1,0 +1,16 @@
+partdown 2
+assembly "Clip ESP32 per lampada Livarno" {
+  use lampada = part("lamp.part")
+  use clip = part("clip.part")
+  use coperchio = part("lid.part")
+  use esp32 = part("esp32.part")
+  use condensatore = part("capacitor.part")
+  joint clip_on_lamp = fixed(lampada.seat, clip.base, same_way: true)
+  joint lid_slide = prismatic(clip.base, coperchio.base, same_way: true, limit: 0..45, at: 0)
+  joint board_seat = fixed(clip.base, esp32.base, same_way: true)
+  joint cap_seat = fixed(clip.base, condensatore.base, same_way: true)
+  pose chiuso = [lid_slide: 0]
+  pose aperto = [lid_slide: 45]
+  // why: the catches overlap by about 0.2 mm on purpose as the lid clicks shut
+  check no_collisions(sweep: [])
+}

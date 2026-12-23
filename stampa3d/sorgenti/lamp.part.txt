@@ -1,0 +1,28 @@
+partdown 2
+part "Lampada" {
+  bought
+  material "ABS"
+  color "#26282c"
+  // why: 17.7, 56.6, 8 and 9.9 measured by the user
+  param tube_d: length = 17.7 in 17..19 "Diametro"
+  param tube_h: length = 56.6 in 50..60 "Altezza del pezzo nero"
+  param cap_h: length = 8 in 6..10 "Altezza del tappino touch"
+  param slit: length = 9.9 in 8..12 "Fessura frontale"
+  // rough: wall thickness and the profile below are guessed
+  sketch tube_plan on xy {
+    outside = circle(d: tube_d)
+    inside = circle(d: tube_d - 3)
+    front = rect(slit, 20, center: [0, -10])
+    outline = outside - inside - front
+  }
+  tube = extrude(tube_plan, tube_h)
+  sketch cap_plan on xy(tube_h) { disc = circle(d: tube_d) }
+  cap = extrude(cap_plan, cap_h)
+  sketch profile_plan on xy { outline = circle(d: tube_d) - circle(d: tube_d - 3) - rect(slit, 20, center: [0, -10]) }
+  profile = extrude(profile_plan, 45, down: true)
+  // The hole to drill for the wires, behind the clip
+  sketch hole_plan on xz(-5) { hole = circle(d: 5, center: [0, 26.45]) }
+  wire_hole = cut(hole_plan, depth: 6)
+  soft_top = fillet(edges(cap.end, cap.sides), 0.8)
+  frame seat = place(origin: [0, 0, 10.5], z: [0, 0, 1])
+}

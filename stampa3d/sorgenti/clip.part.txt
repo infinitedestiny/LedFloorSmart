@@ -1,0 +1,76 @@
+partdown 2
+part "Clip" {
+  material "PETG"
+  color "#7d848c"
+  made by print(walls: 3, infill: 30)
+  or made by print(process: "SLS"), material "PA12"
+
+  // why: 17.7 measured with a caliper by the user, plus 0.1 of play
+  param tube_d: length = 17.8 in 17..19 "Foro per il tubo"
+  param arm_t: length = 1.2 in 1..2 "Spessore delle braccia"
+  param tip: angle = 18 in 5..30 "Quanto abbracciano le braccia"
+  param high: length = 43.5 in 43..46 "Altezza"
+  let r = tube_d / 2
+  let ro = r + arm_t
+  let back = 10.5
+  let lid_y = back + 8.6
+  let far_y = lid_y + 2
+
+  // The C that hugs the tube, joined to the box behind it
+  sketch profile on xy {
+    ring = circle(r: ro)
+    box = polygon([[-11.5, 10], [-sqrt(ro * ro - 20.25), 4.5], [sqrt(ro * ro - 20.25), 4.5], [11.5, 10], [11.5, far_y], [-11.5, far_y]])
+    bore = circle(r: r)
+    mouth = polygon([[0, 0], [30 * cos(tip), -30 * sin(tip)], [30, -30], [-30, -30], [-30 * cos(tip), -30 * sin(tip)]])
+    outline = round(ring + box - bore - mouth, 0.5)
+  }
+  body = extrude(profile, high)
+
+  // Splits the arms into two bands, so the clip opens with less force
+  sketch window_plan on yz { window = polygon([[-15, 10], [3.5, 10], [3.5, 23], [-15, 41.5]], corner: 1.5) }
+  arm_window = cut(window_plan)
+
+  // Room for the board and the capacitor, open at the top
+  sketch pocket_plan on xy(high) { room = rect(18.6, lid_y + 0.1 - back, center: [0, (lid_y + 0.1 + back) / 2]) }
+  pocket = cut(pocket_plan, depth: high - 2)
+
+  // Dovetail in which the lid slides down
+  sketch groove_plan on xy(high) { groove = polygon([[-10.1, lid_y], [10.1, lid_y], [8.843, far_y + 0.1], [-8.843, far_y + 0.1]]) }
+  lid_groove = cut(groove_plan)
+
+  // Lets a USB-C plug reach the board with the lid and capacitor out
+  sketch usb_plan on xy(2) { opening = rect(13, far_y + 1 - 11.5, center: [0, (far_y + 12.5) / 2]) }
+  usb_opening = cut(usb_plan, depth: 3)
+
+  // Shelves under the lower corners of the board
+  sketch shelf_plan on xy(1) {
+    shelf = rect(2.7, 2.8, center: [8.15, 11.7])
+    pair = shelf + mirror(shelf, across: y)
+  }
+  shelves = extrude(shelf_plan, 13)
+
+  // Stops that keep the board from sliding down
+  sketch stop_plan on xy(1) {
+    stop = rect(2.7, 4.8, center: [8.15, 12.7])
+    pair = stop + mirror(stop, across: y)
+  }
+  stops = extrude(stop_plan, 11.8)
+
+  // Pad under the middle of the board, clear of its solder joints
+  sketch pad_plan on yz { pad = polygon([[back - 0.2, 18.4], [back + 2.6, 21.2], [back + 2.6, 35.5], [back - 0.2, 35.5]]) }
+  board_pad = extrude(pad_plan, 11, both: true)
+
+  // The wires come through here from the hole in the lamp
+  sketch wire_plan on xz(-8) { wires = rect(7, 4.5, center: [0, 15.95], corner: 1) }
+  wire_slot = cut(wire_plan, depth: 3)
+
+  // The catches of the lid click in here
+  sketch notch_plan on xz(-11.5) {
+    notch = polygon([[9.2, 37.1], [9.85, 38], [9.2, 38.9]])
+    pair = notch + mirror(notch, across: y)
+  }
+  notches = cut(notch_plan, depth: 6)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1])
+  frame print_bed = place(body.start, at: [0, 0])
+}

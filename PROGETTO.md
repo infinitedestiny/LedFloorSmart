@@ -52,7 +52,7 @@ Tutti i fili stanno sullo stesso lato del SuperMini.
 
 | ESP32-C3 | Scheda lampada | Note |
 |---|---|---|
-| 5V | `VIN` | condensatore 470–1000 µF / 10 V tra VIN e GND |
+| 5V | `VIN` | condensatore 470 µF / 10 V tra VIN e GND |
 | G | `−` | |
 | GPIO4 | piazzola U1.5 | dati RGB |
 | GPIO3 | piazzola U1.7 | PWM bianco. R3 (10 kΩ) lo tiene spento all'avvio |
@@ -65,13 +65,21 @@ Tutti i fili stanno sullo stesso lato del SuperMini.
 
 ## 3. I tre punti critici
 
-### a) Spazio: il SuperMini probabilmente non entra
-Dalle foto il cappuccio superiore è largo circa 18–19 mm **esterni**; la scheda è 18 × 22,5 mm. Soluzioni, in ordine di preferenza:
-1. **Cappuccio stampato in 3D** più alto, interno ≥ 20 mm: ci sta il SuperMini e l'antenna resta fuori dal profilo.
-2. **Scheda più stretta**, per esempio LilyGO T-01C3 (circa 14,5 × 24,5 mm) o un modulo ESP32-C3-MINI-1 nudo (circa 13 × 17 mm). I GPIO disponibili vanno ricontrollati.
-3. **ESP nella base**, con due fili fino in cima (dati e PWM). Più spazio, ma si perdono touch e IR e la lampada non si smonta più facilmente.
+### a) Spazio: clip esterna stampata in 3D
+Il SuperMini (18 mm) non entra nel tubo (17,7 mm esterni). Sta quindi in una **clip a "C"** agganciata dietro al pezzo di plastica nera, sotto il tappino touch: vedi [stampa3d/](stampa3d/).
 
-L'antenna deve stare nella plastica, lontano dal profilo (sembra alluminio) e dal disco touch.
+| Misura rilevata | Valore |
+|---|---|
+| Diametro del pezzo nero | 17,7 mm |
+| Lunghezza, tappino escluso | 56,6 mm |
+| Tappino touch | 8 mm |
+| Fessura | 9,9 mm |
+
+- **Clip:** 23 mm di larghezza, 45 mm di altezza, sporge circa 12 mm dietro il tubo.
+- **Posizione:** bordo superiore 1 mm sotto il tappino, così i ricevitori IR restano liberi.
+- **Interno:** ESP32 con antenna in alto e USB-C in basso; sotto, il condensatore (massimo 8 × 11,5 mm).
+- **Coperchio:** scorre dall'alto e si chiude a scatto. Per usare la USB-C si toglie il coperchio e si sposta il condensatore.
+- **Foro per i fili:** 5 mm, al centro del retro, **30 mm sotto il bordo inferiore del tappino**.
 
 ### b) Corrente del bianco caldo: va limitata
 Con 10 Ω per LED, a PWM 100% la corrente teorica è di vari ampere. L'etichetta dice 9 W (1,8 A), quindi il firmware originale quasi certamente limita il PWM.
@@ -93,7 +101,8 @@ Su ESP32-C3 WLED accetta solo microfoni digitali I2S. Per gli effetti musicali s
 ## 4. Fasi di lavoro
 
 ### Fase 1 – Misure, con la lampada ancora originale
-- [ ] Misurare diametro interno e lunghezza utile del cappuccio superiore.
+- [x] Misurare il pezzo superiore (vedi 3a).
+- [ ] Stampare la clip e provarla a vuoto, prima di forare.
 - [ ] Contare gli RGB sulle tre strip.
 - [ ] Con un tester USB, annotare la corrente a bianco massimo: **____ A**
 - [ ] Tensione tra U1.2 e GND: **____ V**
@@ -111,7 +120,8 @@ Se funziona, il progetto è fattibile. Non provare così il bianco: U1 pilota an
 ### Fase 3 – Modifica
 - [ ] Dissaldare U1 (aria calda, o tagliare i piedini) e conservarlo.
 - [ ] Verificare che non ci siano corti tra le piazzole e tra VIN e GND.
-- [ ] Saldare i 6 fili (sottili, 30 AWG; almeno 26 AWG per 5V e GND) e il condensatore.
+- [ ] Con la scheda **estratta**, praticare il foro da 5 mm e togliere le sbavature.
+- [ ] Saldare i 6 fili (sottili, 30 AWG; almeno 26 AWG per 5V e GND) e il condensatore, passandoli dal foro e dalla feritoia della clip prima di saldarli all'ESP32.
 - [ ] Prima accensione con brightness factor al 30% e tester USB inserito.
 
 Dopo la modifica non collegare insieme la USB del PC e quella della lampada: si aggiorna via Wi-Fi.
@@ -131,8 +141,8 @@ Dopo la modifica non collegare insieme la USB del PC e quella della lampada: si 
 
 ## 5. Materiale
 
-ESP32-C3 (presente) · condensatore 470–1000 µF 10 V · resistenza 330 Ω · filo sottile · nastro Kapton · tester USB · alimentatore 5 V / 3 A.
-Solo se servono: 74AHCT1G125, resistenze 10 k/20 k, INMP441, cappuccio stampato.
+ESP32-C3 (presente) · condensatore 470 µF 10 V (max 8 × 11,5 mm) · clip stampata (circa 11 g di PETG) · resistenza 330 Ω · filo sottile · nastro Kapton · tester USB · alimentatore 5 V / 3 A.
+Solo se servono: 74AHCT1G125, resistenze 10 k/20 k, INMP441.
 
 ## Fonti
 
@@ -140,4 +150,3 @@ Solo se servono: 74AHCT1G125, resistenze 10 k/20 k, INMP441, cappuccio stampato.
 - Microfoni supportati: https://kno.wled.ge/advanced/audio-reactive/
 - Telecomando JSON: https://kno.wled.ge/interfaces/json-ir/json_infrared/
 - Piedinatura TTP223: https://components101.com/ics/ttp223-single-channel-touch-detector-ic
-- Dimensioni T-01C3: https://www.galaxus.ch/en/s1/product/lilygo-ttgo-t-01c3-esp32-c3-development-board-development-boards-kits-25075525

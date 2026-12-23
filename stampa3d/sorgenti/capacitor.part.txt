@@ -1,0 +1,10 @@
+partdown 2
+part "Condensatore 470 uF 10 V" {
+  bought
+  material "Aluminium capacitor" (density: 0.0016 g/mm3)
+  color "#2b4a7a"
+  // rough: common 8 x 11.5 mm size, leads left out
+  sketch can_plan on yz(-5.75) { can = circle(d: 8, center: [14.9, 6.3]) }
+  can = extrude(can_plan, 11.5)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1])
+}
