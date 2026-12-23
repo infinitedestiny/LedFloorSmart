@@ -24,7 +24,7 @@ La base usa solo 2 contatti (+ e −).
 | Q1 | MOSFET "A09T" (AO3400 o equivalente) | regge il PWM a 3,3 V: si riusa |
 | U1 | SOP-8 senza sigla | microcontrollore originale: è l'unico pezzo da sostituire |
 | U6 | SOT23-6, collegato al disco di rame | touch; la disposizione coincide con un TTP223, malgrado la sigla "DW01" |
-| U4 | SOT-23 tra VIN e C2 | regolatore, probabile 3,3 V |
+| U4 | SOT-23 tra VIN e C2 | regolatore siglato "662K", tipico dei 3,3 V (da confermare misurando U1.2) |
 
 RGB contati, dall'alto verso il basso (**72 in totale**):
 
@@ -45,7 +45,7 @@ I bianchi caldi non vanno contati per WLED: sono un canale unico.
 | 3 | uscita ricevitori IR | **misurato**: piedino del ricevitore più vicino a `DO` |
 | 4 | GND | **misurato** |
 | 5 | dati RGB → R2 (1 kΩ) → `DO` | **misurato** |
-| 6 | non chiaro | da verificare |
+| 6 | va a un foro passante: forse il ricevitore IR sul lato LED | da verificare |
 | 7 | PWM bianco → R9 (1 kΩ) → gate Q1 | **misurato** |
 | 8 | audio dal microfono amplificato | probabile |
 
@@ -130,8 +130,10 @@ Su ESP32-C3 WLED accetta solo microfoni digitali I2S. Per gli effetti musicali s
 - [x] Avviso di Windows "sovratensione sulla porta USB": la lampada era alimentata dal PC con bianco caldo e RGB accesi insieme. Causa quasi certa: troppa corrente per la porta. Usare solo un caricatore.
 
 ### Fase 3 – Modifica
-- [ ] **Prima di togliere U1:** misurare la luminosità a bianco massimo con il firmware originale (fase 1). Dopo non sarà più possibile.
-- [ ] Dissaldare U1 (aria calda, o tagliare i piedini) e conservarlo.
+- [x] **Prima di togliere U1:** misurare la luminosità a bianco massimo con il firmware originale (fase 1). Dopo non sarà più possibile.
+- [x] U1 dissaldato, piazzole integre ([foto](immagini/IMG_3111.jpg)).
+- [ ] Verificare se il ricevitore IR sul lato LED va a U1.3 o a U1.6.
+- [ ] Strip 1 sul tavolo, alimentata dall'ESP32 (5V → `VIN`, G → `−`): tensioni su U1.2, U1.1, U1.3 e U1.6.
 - [ ] Verificare che non ci siano corti tra le piazzole e tra VIN e GND.
 - [ ] Con la scheda **estratta**, praticare il foro da 5 mm e togliere le sbavature.
 - [ ] Saldare i 6 fili (sottili, 30 AWG; almeno 26 AWG per 5V e GND) e il condensatore, passandoli dal foro e dalla feritoia della clip prima di saldarli all'ESP32.
