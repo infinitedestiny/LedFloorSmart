@@ -101,7 +101,9 @@ Con 10 Ω per LED, a PWM 100% la corrente teorica è di vari ampere. L'etichetta
 | 60% | 28% |
 | 70% | 41% |
 
-Si parte da 30% e si sale misurando, senza superare la corrente della lampada originale. Il fattore riduce anche gli RGB.
+Si parte da 30% e si sale misurando, senza superare la lampada originale. Il fattore riduce anche gli RGB.
+
+**Taratura senza tester USB.** I LED sono gli stessi, quindi a parità di luce la corrente media è circa la stessa. Con un'app luxmetro si misura il bianco massimo originale, a stanza buia, telefono fermo e stesso caricatore. Dopo la modifica si parte da brightness factor 30% e si sale fino a circa l'85% di quel valore, senza superarlo.
 
 **Bianco e RGB insieme si sommano.** La lampada è dichiarata per 9 W (1,8 A) e cavo e contatti sono dimensionati di conseguenza. Il limitatore di WLED vede solo gli RGB: per questo è impostato a 1000 mA, e conviene evitare preset con bianco e RGB entrambi al massimo.
 
@@ -114,7 +116,7 @@ Su ESP32-C3 WLED accetta solo microfoni digitali I2S. Per gli effetti musicali s
 - [x] Misurare il pezzo superiore (vedi 3a).
 - [ ] Stampare la clip e provarla a vuoto, prima di forare.
 - [x] Contare gli RGB sulle tre strip: 23 + 25 + 24 = 72.
-- [ ] Con un tester USB, annotare la corrente a bianco massimo: **____ A**
+- [ ] Luminosità originale a bianco massimo, con app luxmetro (vedi 3b): **____ lux** a **____ cm**
 - [ ] Tensione tra U1.2 e GND: **____ V**
 - [ ] U1.1: cambia toccando il disco? A riposo **____ V**, toccato **____ V**. Cambia solo durante il tocco o resta commutato?
 - [x] A lampada scollegata: U1.4 ↔ `−`; U1.3 ↔ uscita IR; U1.5 ↔ `DO` 1 kΩ; U1.7 ↔ gate di Q1 1 kΩ.
@@ -128,12 +130,12 @@ Su ESP32-C3 WLED accetta solo microfoni digitali I2S. Per gli effetti musicali s
 - [x] Avviso di Windows "sovratensione sulla porta USB": la lampada era alimentata dal PC con bianco caldo e RGB accesi insieme. Causa quasi certa: troppa corrente per la porta. Usare solo un caricatore.
 
 ### Fase 3 – Modifica
-- [ ] **Prima di togliere U1:** misurare la corrente a bianco massimo con il firmware originale (fase 1). Dopo non sarà più possibile.
+- [ ] **Prima di togliere U1:** misurare la luminosità a bianco massimo con il firmware originale (fase 1). Dopo non sarà più possibile.
 - [ ] Dissaldare U1 (aria calda, o tagliare i piedini) e conservarlo.
 - [ ] Verificare che non ci siano corti tra le piazzole e tra VIN e GND.
 - [ ] Con la scheda **estratta**, praticare il foro da 5 mm e togliere le sbavature.
 - [ ] Saldare i 6 fili (sottili, 30 AWG; almeno 26 AWG per 5V e GND) e il condensatore, passandoli dal foro e dalla feritoia della clip prima di saldarli all'ESP32.
-- [ ] Prima accensione con brightness factor al 30% e tester USB inserito.
+- [ ] Prima accensione con brightness factor al 30%, poi taratura con il luxmetro (vedi 3b).
 
 Dopo la modifica non collegare insieme la USB del PC e quella della lampada: si aggiorna via Wi-Fi.
 
@@ -146,13 +148,13 @@ Dopo la modifica non collegare insieme la USB del PC e quella della lampada: si 
 - [ ] Preset di avvio, poi integrazione WLED in Home Assistant (la rileva da sola).
 
 ### Fase 5 – Collaudo
-- [ ] Un'ora a bianco massimo: corrente ≤ originale; Q1, contatti e cavo al massimo tiepidi.
+- [ ] Un'ora a bianco massimo: luminosità ≤ originale; Q1, contatti e cavo al massimo tiepidi.
 - [ ] Segnale Wi-Fi a lampada chiusa (pagina Info di WLED).
 - [ ] Alimentatore USB da 5 V / 3 A, non la porta di un PC.
 
 ## 5. Materiale
 
-ESP32-C3 (presente) · condensatore 470 µF 10 V (max 8 × 11,5 mm) · clip stampata (circa 11 g di PETG) · resistenza 330 Ω · filo sottile · nastro Kapton · tester USB · alimentatore 5 V / 3 A.
+ESP32-C3 (presente) · condensatore 470 µF 10 V (max 8 × 11,5 mm) · clip stampata (circa 11 g di PETG) · resistenza 330 Ω · filo sottile · nastro Kapton · app luxmetro sul telefono · alimentatore 5 V / 3 A.
 Solo se servono: 74AHCT1G125, resistenze 10 k/20 k, INMP441.
 
 ## Fonti
