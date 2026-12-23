@@ -1,0 +1,143 @@
+# Lampada Livarno (LIDL) → WLED
+
+Ricavato dalle foto in [immagini/](immagini/), senza misure elettriche. "Probabile" = da confermare col tester (fase 1).
+Piedinatura annotata: [piedinatura_scheda.jpg](piedinatura_scheda.jpg)
+
+## 1. Com'è fatta
+
+```
+Base USB ──(+ / −)──> strip 3 ══4 contatti══ strip 2 ══4 contatti══ strip 1 + scheda di controllo
+                      (in basso)                                     (in alto)
+   +5V e GND salgono  ───────────────────────────────────────────────>
+   <───────────────────────────── DATI e M (bianco) scendono dall'alto
+```
+
+I 4 contatti tra le strip: **+5V, GND, DATI, M**. L'ordine fisico sul connettore è da verificare.
+La base usa solo 2 contatti (+ e −).
+
+| Elemento | Cosa si vede | Conclusione |
+|---|---|---|
+| LD1…LD23 | 5050 a 4 piedini, freccia dati verso il basso | RGB indirizzabili, quasi certamente tipo WS2812B |
+| LED1…LED23 | bianchi caldi, ognuno con 10 Ω | in parallelo a 5 V, **non** indirizzabili: si accendono tutti insieme |
+| Pad `DO` | uscita dati, da U1 pin 5 tramite R2 (1 kΩ) | ingresso della catena RGB |
+| Pad `M` | va al drain di Q1 | ritorno (−) dei bianchi caldi |
+| Q1 | MOSFET "A09T" (AO3400 o equivalente) | regge il PWM a 3,3 V: si riusa |
+| U1 | SOP-8 senza sigla | microcontrollore originale: è l'unico pezzo da sostituire |
+| U6 | SOT23-6, collegato al disco di rame | touch; la disposizione coincide con un TTP223, malgrado la sigla "DW01" |
+| U4 | SOT-23 tra VIN e C2 | regolatore, probabile 3,3 V |
+
+Strip 1 ha 23 RGB + 23 bianchi. Se le altre sono uguali il totale è **69 + 69** (da contare).
+
+### Piedini di U1
+
+| Pin | Funzione | Certezza |
+|---|---|---|
+| 1 | uscita touch (da U6) | probabile |
+| 2 | VDD | probabile |
+| 3 | uscita ricevitori IR | probabile |
+| 4 | GND | probabile |
+| 5 | dati RGB → R2 → `DO` | alta |
+| 6 | non chiaro | da verificare |
+| 7 | PWM bianco → R9 (200 Ω) → gate Q1 | alta |
+| 8 | audio dal microfono amplificato | probabile |
+
+## 2. Idea del progetto
+
+Tenere la scheda originale come "scheda I/O", togliere solo U1 e portare i suoi segnali all'ESP32-C3.
+Si riusano MOSFET, touch, ricevitori IR e telecomando.
+
+### Cablaggio
+
+Tutti i fili stanno sullo stesso lato del SuperMini.
+
+| ESP32-C3 | Scheda lampada | Note |
+|---|---|---|
+| 5V | `VIN` | condensatore 470–1000 µF / 10 V tra VIN e GND |
+| G | `−` | |
+| GPIO4 | piazzola U1.5 | dati RGB |
+| GPIO3 | piazzola U1.7 | PWM bianco. R3 (10 kΩ) lo tiene spento all'avvio |
+| GPIO1 | piazzola U1.1 | touch |
+| GPIO0 | piazzola U1.3 | IR |
+
+- GPIO 2, 8 e 9 sono da evitare: servono all'avvio.
+- Se U1.2 misura **5 V** invece di 3,3 V, touch e IR vanno ridotti con un partitore (10 kΩ in serie, 20 kΩ verso GND). I pin del C3 non tollerano 5 V.
+- Se i LED sfarfallano, il segnale dati a 3,3 V è debole: aggiungere un 74AHCT1G125 alimentato a 5 V.
+
+## 3. I tre punti critici
+
+### a) Spazio: il SuperMini probabilmente non entra
+Dalle foto il cappuccio superiore è largo circa 18–19 mm **esterni**; la scheda è 18 × 22,5 mm. Soluzioni, in ordine di preferenza:
+1. **Cappuccio stampato in 3D** più alto, interno ≥ 20 mm: ci sta il SuperMini e l'antenna resta fuori dal profilo.
+2. **Scheda più stretta**, per esempio LilyGO T-01C3 (circa 14,5 × 24,5 mm) o un modulo ESP32-C3-MINI-1 nudo (circa 13 × 17 mm). I GPIO disponibili vanno ricontrollati.
+3. **ESP nella base**, con due fili fino in cima (dati e PWM). Più spazio, ma si perdono touch e IR e la lampada non si smonta più facilmente.
+
+L'antenna deve stare nella plastica, lontano dal profilo (sembra alluminio) e dal disco touch.
+
+### b) Corrente del bianco caldo: va limitata
+Con 10 Ω per LED, a PWM 100% la corrente teorica è di vari ampere. L'etichetta dice 9 W (1,8 A), quindi il firmware originale quasi certamente limita il PWM.
+**Il limitatore di corrente di WLED vale solo per i LED digitali, non per l'uscita PWM.** Si usa quindi *Global brightness factor* nelle impostazioni LED:
+
+| Brightness factor | PWM bianco massimo (circa) |
+|---|---|
+| 30% | 6% |
+| 40% | 11% |
+| 50% | 18% |
+| 60% | 28% |
+| 70% | 41% |
+
+Si parte da 30% e si sale misurando, senza superare la corrente della lampada originale. Il fattore riduce anche gli RGB.
+
+### c) Microfono: non riutilizzabile con il C3
+Su ESP32-C3 WLED accetta solo microfoni digitali I2S. Per gli effetti musicali serve un INMP441 (3 GPIO in più), oppure un ESP32 classico con il microfono analogico.
+
+## 4. Fasi di lavoro
+
+### Fase 1 – Misure, con la lampada ancora originale
+- [ ] Misurare diametro interno e lunghezza utile del cappuccio superiore.
+- [ ] Contare gli RGB sulle tre strip.
+- [ ] Con un tester USB, annotare la corrente a bianco massimo: **____ A**
+- [ ] Tensione tra U1.2 e GND: **____ V**
+- [ ] U1.1: cambia toccando il disco? A riposo **____ V**, toccato **____ V**. Cambia solo durante il tocco o resta commutato?
+- [ ] A lampada scollegata, continuità: U1.4 ↔ `−`; U1.3 ↔ piedino di uscita IR; ordine dei 4 contatti di BT1.
+
+### Fase 2 – Prova RGB senza dissaldare U1
+- [ ] Installare WLED sul C3 da install.wled.me (16.0.1 è la versione controllata).
+- [ ] Alimentare la lampada dalla sua USB e spegnerla dal telecomando.
+- [ ] Alimentare l'ESP dal PC. Collegare **solo** GND ↔ `−` e GPIO4 ↔ `DO` (con 330 Ω in serie). **Non** unire i due 5 V.
+- [ ] WLED: WS281x, GPIO4, 69 LED, ordine GRB. Verificare colori, numero e direzione.
+
+Se funziona, il progetto è fattibile. Non provare così il bianco: U1 pilota ancora il MOSFET.
+
+### Fase 3 – Modifica
+- [ ] Dissaldare U1 (aria calda, o tagliare i piedini) e conservarlo.
+- [ ] Verificare che non ci siano corti tra le piazzole e tra VIN e GND.
+- [ ] Saldare i 6 fili (sottili, 30 AWG; almeno 26 AWG per 5V e GND) e il condensatore.
+- [ ] Prima accensione con brightness factor al 30% e tester USB inserito.
+
+Dopo la modifica non collegare insieme la USB del PC e quella della lampada: si aggiorna via Wi-Fi.
+
+### Fase 4 – Configurazione WLED
+- [ ] Uscita 1: WS281x, GPIO4, inizio 0, lunghezza 69, limitatore attivo a 1500 mA.
+- [ ] Uscita 2: PWM White, GPIO3, inizio 69, lunghezza 1.
+- [ ] Due segmenti: "RGB" (0–69) e "Bianco caldo" (69–70).
+- [ ] Pulsante: GPIO1, *Pushbutton inverted* se il touch dà un impulso alto (caso più probabile).
+- [ ] IR: GPIO0, tipo *JSON remote*. I codici del telecomando si leggono premendo i tasti e si mappano in `ir.json`.
+- [ ] Preset di avvio, poi integrazione WLED in Home Assistant (la rileva da sola).
+
+### Fase 5 – Collaudo
+- [ ] Un'ora a bianco massimo: corrente ≤ originale; Q1, contatti e cavo al massimo tiepidi.
+- [ ] Segnale Wi-Fi a lampada chiusa (pagina Info di WLED).
+- [ ] Alimentatore USB da 5 V / 3 A, non la porta di un PC.
+
+## 5. Materiale
+
+ESP32-C3 (presente) · condensatore 470–1000 µF 10 V · resistenza 330 Ω · filo sottile · nastro Kapton · tester USB · alimentatore 5 V / 3 A.
+Solo se servono: 74AHCT1G125, resistenze 10 k/20 k, INMP441, cappuccio stampato.
+
+## Fonti
+
+- Sorgente WLED v16.0.1: limitatore solo su uscite digitali, curva del PWM, IR incluso nella build C3, microfono analogico escluso su C3 – https://github.com/wled/WLED/tree/v16.0.1
+- Microfoni supportati: https://kno.wled.ge/advanced/audio-reactive/
+- Telecomando JSON: https://kno.wled.ge/interfaces/json-ir/json_infrared/
+- Piedinatura TTP223: https://components101.com/ics/ttp223-single-channel-touch-detector-ic
+- Dimensioni T-01C3: https://www.galaxus.ch/en/s1/product/lilygo-ttgo-t-01c3-esp32-c3-development-board-development-boards-kits-25075525
