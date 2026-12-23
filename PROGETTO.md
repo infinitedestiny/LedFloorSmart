@@ -103,6 +103,8 @@ Con 10 Ω per LED, a PWM 100% la corrente teorica è di vari ampere. L'etichetta
 
 Si parte da 30% e si sale misurando, senza superare la corrente della lampada originale. Il fattore riduce anche gli RGB.
 
+**Bianco e RGB insieme si sommano.** La lampada è dichiarata per 9 W (1,8 A) e cavo e contatti sono dimensionati di conseguenza. Il limitatore di WLED vede solo gli RGB: per questo è impostato a 1000 mA, e conviene evitare preset con bianco e RGB entrambi al massimo.
+
 ### c) Microfono: non riutilizzabile con il C3
 Su ESP32-C3 WLED accetta solo microfoni digitali I2S. Per gli effetti musicali serve un INMP441 (3 GPIO in più), oppure un ESP32 classico con il microfono analogico.
 
@@ -123,7 +125,7 @@ Su ESP32-C3 WLED accetta solo microfoni digitali I2S. Per gli effetti musicali s
 - [x] Lampada alimentata dalla sua USB, ESP32 a parte. Collegati **solo** `−` → G e `DO` → GPIO4, senza resistenza in serie e senza unire i 5 V.
 - [x] RGB comandati da WLED.
 - [x] A lampada spenta `DO` legge circa 0,6 V: valore accettabile, U1 non tiene alta la linea.
-- [ ] Chiarire l'avviso di Windows "sovratensione sulla porta USB" comparso durante la prova. Di solito indica **troppa corrente** richiesta alla porta. Fino ad allora usare caricatori USB, non il PC.
+- [x] Avviso di Windows "sovratensione sulla porta USB": la lampada era alimentata dal PC con bianco caldo e RGB accesi insieme. Causa quasi certa: troppa corrente per la porta. Usare solo un caricatore.
 
 ### Fase 3 – Modifica
 - [ ] **Prima di togliere U1:** misurare la corrente a bianco massimo con il firmware originale (fase 1). Dopo non sarà più possibile.
@@ -136,7 +138,7 @@ Su ESP32-C3 WLED accetta solo microfoni digitali I2S. Per gli effetti musicali s
 Dopo la modifica non collegare insieme la USB del PC e quella della lampada: si aggiorna via Wi-Fi.
 
 ### Fase 4 – Configurazione WLED
-- [ ] Uscita 1: WS281x, GPIO4, inizio 0, lunghezza 72, limitatore attivo a 1500 mA.
+- [ ] Uscita 1: WS281x, GPIO4, inizio 0, lunghezza 72, limitatore attivo a 1000 mA.
 - [ ] Uscita 2: PWM White, GPIO3, inizio 72, lunghezza 1.
 - [ ] Due segmenti: "RGB" (inizio 0, fine 72) e "Bianco caldo" (inizio 72, fine 73).
 - [ ] Pulsante: GPIO1, *Pushbutton inverted* se il touch dà un impulso alto (caso più probabile).
