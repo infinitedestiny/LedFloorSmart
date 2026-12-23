@@ -42,11 +42,11 @@ I bianchi caldi non vanno contati per WLED: sono un canale unico.
 |---|---|---|
 | 1 | uscita touch (da U6) | probabile |
 | 2 | VDD | probabile |
-| 3 | uscita ricevitori IR | probabile |
-| 4 | GND | probabile |
-| 5 | dati RGB → R2 → `DO` | alta |
+| 3 | uscita ricevitori IR | **misurato**: piedino del ricevitore più vicino a `DO` |
+| 4 | GND | **misurato** |
+| 5 | dati RGB → R2 (1 kΩ) → `DO` | **misurato** |
 | 6 | non chiaro | da verificare |
-| 7 | PWM bianco → R9 (200 Ω) → gate Q1 | alta |
+| 7 | PWM bianco → R9 (1 kΩ) → gate Q1 | **misurato** |
 | 8 | audio dal microfono amplificato | probabile |
 
 ## 2. Idea del progetto
@@ -115,7 +115,8 @@ Su ESP32-C3 WLED accetta solo microfoni digitali I2S. Per gli effetti musicali s
 - [ ] Con un tester USB, annotare la corrente a bianco massimo: **____ A**
 - [ ] Tensione tra U1.2 e GND: **____ V**
 - [ ] U1.1: cambia toccando il disco? A riposo **____ V**, toccato **____ V**. Cambia solo durante il tocco o resta commutato?
-- [ ] A lampada scollegata, continuità: U1.4 ↔ `−`; U1.3 ↔ piedino di uscita IR; ordine dei 4 contatti di BT1.
+- [x] A lampada scollegata: U1.4 ↔ `−`; U1.3 ↔ uscita IR; U1.5 ↔ `DO` 1 kΩ; U1.7 ↔ gate di Q1 1 kΩ.
+- [ ] Ordine dei 4 contatti di BT1 (utile solo per lavorare sulle strip separate).
 
 ### Fase 2 – Prova RGB senza dissaldare U1
 - [ ] Installare WLED sul C3 da install.wled.me (16.0.1 è la versione controllata).
