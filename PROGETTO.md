@@ -118,15 +118,15 @@ Su ESP32-C3 WLED accetta solo microfoni digitali I2S. Per gli effetti musicali s
 - [x] A lampada scollegata: U1.4 ↔ `−`; U1.3 ↔ uscita IR; U1.5 ↔ `DO` 1 kΩ; U1.7 ↔ gate di Q1 1 kΩ.
 - [ ] Ordine dei 4 contatti di BT1 (utile solo per lavorare sulle strip separate).
 
-### Fase 2 – Prova RGB senza dissaldare U1
-- [ ] Installare WLED sul C3 da install.wled.me (16.0.1 è la versione controllata).
-- [ ] Alimentare la lampada dalla sua USB e spegnerla dal telecomando.
-- [ ] Alimentare l'ESP dal PC. Collegare **solo** GND ↔ `−` e GPIO4 ↔ `DO` (con 330 Ω in serie). **Non** unire i due 5 V.
-- [ ] WLED: WS281x, GPIO4, 72 LED, ordine GRB. Verificare colori, numero e direzione.
-
-Se funziona, il progetto è fattibile. Non provare così il bianco: U1 pilota ancora il MOSFET.
+### Fase 2 – Prova RGB senza dissaldare U1 (riuscita il 24/12/2026)
+- [x] WLED sul C3: WS281x, GPIO4, 72 LED, GRB.
+- [x] Lampada alimentata dalla sua USB, ESP32 a parte. Collegati **solo** `−` → G e `DO` → GPIO4, senza resistenza in serie e senza unire i 5 V.
+- [x] RGB comandati da WLED.
+- [x] A lampada spenta `DO` legge circa 0,6 V: valore accettabile, U1 non tiene alta la linea.
+- [ ] Chiarire l'avviso di Windows "sovratensione sulla porta USB" comparso durante la prova. Di solito indica **troppa corrente** richiesta alla porta. Fino ad allora usare caricatori USB, non il PC.
 
 ### Fase 3 – Modifica
+- [ ] **Prima di togliere U1:** misurare la corrente a bianco massimo con il firmware originale (fase 1). Dopo non sarà più possibile.
 - [ ] Dissaldare U1 (aria calda, o tagliare i piedini) e conservarlo.
 - [ ] Verificare che non ci siano corti tra le piazzole e tra VIN e GND.
 - [ ] Con la scheda **estratta**, praticare il foro da 5 mm e togliere le sbavature.
