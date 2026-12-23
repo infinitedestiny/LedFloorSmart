@@ -103,7 +103,7 @@ Con 10 Ω per LED, a PWM 100% la corrente teorica è di vari ampere. L'etichetta
 
 Si parte da 30% e si sale misurando, senza superare la lampada originale. Il fattore riduce anche gli RGB.
 
-**Taratura senza tester USB.** I LED sono gli stessi, quindi a parità di luce la corrente media è circa la stessa. Con un'app luxmetro si misura il bianco massimo originale, a stanza buia, telefono fermo e stesso caricatore. Dopo la modifica si parte da brightness factor 30% e si sale fino a circa l'85% del valore originale (1600 lux a 200 mm): **obiettivo circa 1350 lux, massimo 1600** (stesso punto, stessa distanza, stessa app).
+**Taratura senza tester USB.** I LED sono gli stessi, quindi a parità di luce la corrente media è circa la stessa. Con un'app luxmetro si misura il bianco massimo originale, a stanza buia, telefono fermo e stesso caricatore. Dopo la modifica si parte da brightness factor 30% e si sale fino a circa l'85% del valore originale (1600 lux a 200 mm): **obiettivo circa 1350 lux, massimo 1600** (stesso foglio, stesso punto, stessa distanza, stessa app: il valore serve solo come confronto).
 
 **Bianco e RGB insieme si sommano.** La lampada è dichiarata per 9 W (1,8 A) e cavo e contatti sono dimensionati di conseguenza. Il limitatore di WLED vede solo gli RGB: per questo è impostato a 1000 mA, e conviene evitare preset con bianco e RGB entrambi al massimo.
 
@@ -116,7 +116,7 @@ Su ESP32-C3 WLED accetta solo microfoni digitali I2S. Per gli effetti musicali s
 - [x] Misurare il pezzo superiore (vedi 3a).
 - [ ] Stampare la clip e provarla a vuoto, prima di forare.
 - [x] Contare gli RGB sulle tre strip: 23 + 25 + 24 = 72.
-- [x] Luminosità originale a bianco massimo: **1600 lux** costanti a circa 200 mm, app Fotometro su iPhone (sostituisce le prime letture, sbagliate)
+- [x] Luminosità originale a bianco massimo: **1600 lux** costanti a circa 200 mm, **con foglio di carta davanti al telefono**, app Fotometro su iPhone (sostituisce le prime letture, sbagliate)
 - [ ] Tensione tra U1.2 e GND: **____ V**
 - [ ] U1.1: cambia toccando il disco? A riposo **____ V**, toccato **____ V**. Cambia solo durante il tocco o resta commutato?
 - [x] A lampada scollegata: U1.4 ↔ `−`; U1.3 ↔ uscita IR; U1.5 ↔ `DO` 1 kΩ; U1.7 ↔ gate di Q1 1 kΩ.
