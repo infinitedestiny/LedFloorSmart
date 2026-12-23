@@ -26,7 +26,15 @@ La base usa solo 2 contatti (+ e −).
 | U6 | SOT23-6, collegato al disco di rame | touch; la disposizione coincide con un TTP223, malgrado la sigla "DW01" |
 | U4 | SOT-23 tra VIN e C2 | regolatore, probabile 3,3 V |
 
-Strip 1 ha 23 RGB + 23 bianchi. Se le altre sono uguali il totale è **69 + 69** (da contare).
+RGB contati, dall'alto verso il basso (**72 in totale**):
+
+| Strip | LED RGB | Indici in WLED |
+|---|---|---|
+| 1 (in alto) | 23 | 0–22 |
+| 2 (centrale) | 25 | 23–47 |
+| 3 (in basso) | 24 | 48–71 |
+
+I bianchi caldi non vanno contati per WLED: sono un canale unico.
 
 ### Piedini di U1
 
@@ -103,7 +111,7 @@ Su ESP32-C3 WLED accetta solo microfoni digitali I2S. Per gli effetti musicali s
 ### Fase 1 – Misure, con la lampada ancora originale
 - [x] Misurare il pezzo superiore (vedi 3a).
 - [ ] Stampare la clip e provarla a vuoto, prima di forare.
-- [ ] Contare gli RGB sulle tre strip.
+- [x] Contare gli RGB sulle tre strip: 23 + 25 + 24 = 72.
 - [ ] Con un tester USB, annotare la corrente a bianco massimo: **____ A**
 - [ ] Tensione tra U1.2 e GND: **____ V**
 - [ ] U1.1: cambia toccando il disco? A riposo **____ V**, toccato **____ V**. Cambia solo durante il tocco o resta commutato?
@@ -113,7 +121,7 @@ Su ESP32-C3 WLED accetta solo microfoni digitali I2S. Per gli effetti musicali s
 - [ ] Installare WLED sul C3 da install.wled.me (16.0.1 è la versione controllata).
 - [ ] Alimentare la lampada dalla sua USB e spegnerla dal telecomando.
 - [ ] Alimentare l'ESP dal PC. Collegare **solo** GND ↔ `−` e GPIO4 ↔ `DO` (con 330 Ω in serie). **Non** unire i due 5 V.
-- [ ] WLED: WS281x, GPIO4, 69 LED, ordine GRB. Verificare colori, numero e direzione.
+- [ ] WLED: WS281x, GPIO4, 72 LED, ordine GRB. Verificare colori, numero e direzione.
 
 Se funziona, il progetto è fattibile. Non provare così il bianco: U1 pilota ancora il MOSFET.
 
@@ -127,9 +135,9 @@ Se funziona, il progetto è fattibile. Non provare così il bianco: U1 pilota an
 Dopo la modifica non collegare insieme la USB del PC e quella della lampada: si aggiorna via Wi-Fi.
 
 ### Fase 4 – Configurazione WLED
-- [ ] Uscita 1: WS281x, GPIO4, inizio 0, lunghezza 69, limitatore attivo a 1500 mA.
-- [ ] Uscita 2: PWM White, GPIO3, inizio 69, lunghezza 1.
-- [ ] Due segmenti: "RGB" (0–69) e "Bianco caldo" (69–70).
+- [ ] Uscita 1: WS281x, GPIO4, inizio 0, lunghezza 72, limitatore attivo a 1500 mA.
+- [ ] Uscita 2: PWM White, GPIO3, inizio 72, lunghezza 1.
+- [ ] Due segmenti: "RGB" (inizio 0, fine 72) e "Bianco caldo" (inizio 72, fine 73).
 - [ ] Pulsante: GPIO1, *Pushbutton inverted* se il touch dà un impulso alto (caso più probabile).
 - [ ] IR: GPIO0, tipo *JSON remote*. I codici del telecomando si leggono premendo i tasti e si mappano in `ir.json`.
 - [ ] Preset di avvio, poi integrazione WLED in Home Assistant (la rileva da sola).
