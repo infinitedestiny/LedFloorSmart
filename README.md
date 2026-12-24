@@ -30,12 +30,11 @@ Altro: [preset WLED](wled/presets.json) · [file di stampa 3D](stampa3d/) · [fo
 
 1. **WLED:** applicare la [configurazione](docs/04-wled.md) e caricare [presets.json](wled/presets.json), poi fare le verifiche in fondo alla guida.
 2. **Telecomando:** leggere i 21 codici con l'ESP32 collegato al PC, creare `ir.json` e provarlo.
-3. **Microfono, da decidere prima della stampa definitiva:** per gli effetti musicali serve un INMP441, e la clip attuale non ha il vano per contenerlo.
-4. **Clip:** stamparla e provarla sul tubo, correggendo le quote se serve.
-5. **Montaggio:** foro da 5 mm, fili accorciati, condensatore da 470 µF, chiusura. Vedi [guida](docs/03-stampa-e-montaggio.md).
-6. **Taratura del bianco** con le tre strip montate: circa 1350 lux, mai oltre 1600.
-7. **Collaudo:** un'ora al massimo controllando le temperature, Wi-Fi a lampada chiusa, telecomando dal divano.
-8. **Finitura:** Home Assistant, blocco degli aggiornamenti con password, backup della configurazione.
+3. **Clip:** stamparla e provarla sul tubo, correggendo le quote se serve.
+4. **Montaggio:** foro da 5 mm, fili accorciati, condensatore da 470 µF, chiusura. Vedi [guida](docs/03-stampa-e-montaggio.md).
+5. **Taratura del bianco** con le tre strip montate: circa 1350 lux, mai oltre 1600.
+6. **Collaudo:** un'ora al massimo controllando le temperature, Wi-Fi a lampada chiusa, telecomando dal divano.
+7. **Finitura:** Home Assistant, blocco degli aggiornamenti con password, backup della configurazione.
 
 ## Avvertenze
 

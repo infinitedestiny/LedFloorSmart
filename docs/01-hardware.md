@@ -56,3 +56,5 @@ Con il ricevitore IR in alto, il pin 1 è in alto a destra, accanto al pallino. 
 ## Microfono
 
 È analogico, e su ESP32-C3 WLED accetta solo microfoni digitali I2S. Per gli effetti musicali serve un INMP441, che occupa altri 3 GPIO.
+
+**Scelta attuale: nessun microfono.** Per aggiungerlo in futuro bisogna modificare la clip, che non ha il vano per contenerlo.
