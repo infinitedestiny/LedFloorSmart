@@ -40,12 +40,12 @@ I bianchi caldi non vanno contati per WLED: sono un canale unico.
 
 | Pin | Funzione | Certezza |
 |---|---|---|
-| 1 | uscita touch (da U6) | probabile |
-| 2 | VDD | probabile |
+| 1 | uscita touch (da U6) | 0,1 V a riposo, circa 1 V toccando il disco: livello alto incerto, da chiarire |
+| 2 | VDD | **misurato: 3,3 V** |
 | 3 | uscita ricevitori IR | **misurato**: piedino del ricevitore più vicino a `DO` |
 | 4 | GND | **misurato** |
 | 5 | dati RGB → R2 (1 kΩ) → `DO` | **misurato** |
-| 6 | va a un foro passante: forse il ricevitore IR sul lato LED | da verificare |
+| 6 | probabile uscita del secondo ricevitore IR (lato LED) | 3,3 V; suona col piedino IR opposto a `DO`. Da confermare che non sia l'alimentazione |
 | 7 | PWM bianco → R9 (1 kΩ) → gate Q1 | **misurato** |
 | 8 | audio dal microfono amplificato | probabile |
 
@@ -68,7 +68,7 @@ Tutti i fili stanno sullo stesso lato del SuperMini.
 | GPIO0 | piazzola U1.3 | IR |
 
 - GPIO 2, 8 e 9 sono da evitare: servono all'avvio.
-- Se U1.2 misura **5 V** invece di 3,3 V, touch e IR vanno ridotti con un partitore (10 kΩ in serie, 20 kΩ verso GND). I pin del C3 non tollerano 5 V.
+- U1.2 misura **3,3 V**: IR e touch non richiedono partitori verso l'ESP32.
 - Se i LED sfarfallano, il segnale dati a 3,3 V è debole: aggiungere un 74AHCT1G125 alimentato a 5 V.
 
 ## 3. I tre punti critici
@@ -117,7 +117,7 @@ Su ESP32-C3 WLED accetta solo microfoni digitali I2S. Per gli effetti musicali s
 - [ ] Stampare la clip e provarla a vuoto, prima di forare.
 - [x] Contare gli RGB sulle tre strip: 23 + 25 + 24 = 72.
 - [x] Luminosità originale a bianco massimo: **1600 lux** costanti a circa 200 mm, **con foglio di carta davanti al telefono**, app Fotometro su iPhone (sostituisce le prime letture, sbagliate)
-- [ ] Tensione tra U1.2 e GND: **____ V**
+- [x] Tensione tra U1.2 e GND: **3,3 V**
 - [ ] U1.1: cambia toccando il disco? A riposo **____ V**, toccato **____ V**. Cambia solo durante il tocco o resta commutato?
 - [x] A lampada scollegata: U1.4 ↔ `−`; U1.3 ↔ uscita IR; U1.5 ↔ `DO` 1 kΩ; U1.7 ↔ gate di Q1 1 kΩ.
 - [ ] Ordine dei 4 contatti di BT1 (utile solo per lavorare sulle strip separate).
@@ -132,8 +132,9 @@ Su ESP32-C3 WLED accetta solo microfoni digitali I2S. Per gli effetti musicali s
 ### Fase 3 – Modifica
 - [x] **Prima di togliere U1:** misurare la luminosità a bianco massimo con il firmware originale (fase 1). Dopo non sarà più possibile.
 - [x] U1 dissaldato, piazzole integre ([foto](immagini/IMG_3111.jpg)).
-- [ ] Verificare se il ricevitore IR sul lato LED va a U1.3 o a U1.6.
-- [ ] Strip 1 sul tavolo, alimentata dall'ESP32 (5V → `VIN`, G → `−`): tensioni su U1.2, U1.1, U1.3 e U1.6.
+- [ ] Confermare U1.6: resistenza tra U1.6 e U1.2 (kΩ = uscita IR; 0–20 Ω = alimentazione, da non collegare).
+- [ ] Touch: ripetere la misura su U1.1 con 10 kΩ tra U1.1 e U1.2.
+- [x] Strip 1 sul tavolo: tensioni misurate su U1.1, U1.2, U1.3 e U1.6.
 - [ ] Verificare che non ci siano corti tra le piazzole e tra VIN e GND.
 - [ ] Con la scheda **estratta**, praticare il foro da 5 mm e togliere le sbavature.
 - [ ] Saldare i 6 fili (sottili, 30 AWG; almeno 26 AWG per 5V e GND) e il condensatore, passandoli dal foro e dalla feritoia della clip prima di saldarli all'ESP32.
