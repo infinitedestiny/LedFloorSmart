@@ -36,7 +36,7 @@ Tra le strip ci sono 4 contatti: +5 V, massa, dati, bianco (`M`). Il loro ordine
 | U4 | regolatore a 3,3 V, siglato "662K" |
 | U6 | chip touch, disposizione come un TTP223 |
 | U5, Q2 | microfono e amplificatore, non riutilizzati |
-| — | due ricevitori IR, uno sul lato LED e uno sul retro, con le uscite unite su U1.3 |
+| — | due ricevitori IR, uno sul lato LED e uno sul retro, con le uscite unite su U1.3; già alimentati a 3,3 V dalla scheda |
 
 ### Piazzole di U1
 

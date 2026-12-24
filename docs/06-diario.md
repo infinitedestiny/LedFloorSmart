@@ -36,6 +36,12 @@ Continuità a lampada scollegata. Gamba di uscita: sul retro quella lato `DO`, s
 | uscita del ricevitore sul retro | uscita del ricevitore lato LED | suona |
 | U1.3 | U1.6 | non suona |
 | U1.6 | tutte le gambe di entrambi i ricevitori | non suona |
+| C8, un capo | massa e gamba centrale di entrambi i ricevitori | suona |
+| C8, altro capo (+) | gamba + di entrambi i ricevitori | suona |
+| C8, capo + | U1.2 | nessun collegamento |
+| C8, capo + | `VIN` | 10 MΩ, nessun collegamento diretto |
+
+A scheda alimentata: 3,3 V sul capo + di C8 e 3,3 V su U1.3 a riposo. Il percorso che porta i 3,3 V ai ricevitori non è stato trovato, ma non serve aggiungere fili. La risposta al telecomando è ancora da provare.
 
 ## Correzioni
 
