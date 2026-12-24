@@ -40,12 +40,12 @@ I bianchi caldi non vanno contati per WLED: sono un canale unico.
 
 | Pin | Funzione | Certezza |
 |---|---|---|
-| 1 | uscita touch (da U6) | 0,1 V a riposo, circa 1 V toccando il disco: livello alto incerto, da chiarire |
+| 1 | uscita touch (da U6) | **misurato**: riposo 0,1 V, breve impulso alto al tocco (il tester ne legge circa 1,8 V) |
 | 2 | VDD | **misurato: 3,3 V** |
 | 3 | uscita ricevitori IR | **misurato**: piedino del ricevitore più vicino a `DO` |
 | 4 | GND | **misurato** |
 | 5 | dati RGB → R2 (1 kΩ) → `DO` | **misurato** |
-| 6 | probabile uscita del secondo ricevitore IR (lato LED) | 3,3 V; suona col piedino IR opposto a `DO`. Da confermare che non sia l'alimentazione |
+| 6 | uscita del secondo ricevitore IR (lato LED) | **misurato**: 3,3 V a riposo, 6 MΩ verso U1.2, quindi non è l'alimentazione |
 | 7 | PWM bianco → R9 (1 kΩ) → gate Q1 | **misurato** |
 | 8 | audio dal microfono amplificato | probabile |
 
@@ -65,7 +65,7 @@ Tutti i fili stanno sullo stesso lato del SuperMini.
 | GPIO4 | piazzola U1.5 | dati RGB |
 | GPIO3 | piazzola U1.7 | PWM bianco. R3 (10 kΩ) lo tiene spento all'avvio |
 | GPIO1 | piazzola U1.1 | touch |
-| GPIO0 | piazzola U1.3 | IR |
+| GPIO0 | piazzola U1.6 | IR lato LED (frontale). U1.3 è quello posteriore: non unirli direttamente |
 
 - GPIO 2, 8 e 9 sono da evitare: servono all'avvio.
 - U1.2 misura **3,3 V**: IR e touch non richiedono partitori verso l'ESP32.
@@ -132,8 +132,8 @@ Su ESP32-C3 WLED accetta solo microfoni digitali I2S. Per gli effetti musicali s
 ### Fase 3 – Modifica
 - [x] **Prima di togliere U1:** misurare la luminosità a bianco massimo con il firmware originale (fase 1). Dopo non sarà più possibile.
 - [x] U1 dissaldato, piazzole integre ([foto](immagini/IMG_3111.jpg)).
-- [ ] Confermare U1.6: resistenza tra U1.6 e U1.2 (kΩ = uscita IR; 0–20 Ω = alimentazione, da non collegare).
-- [ ] Touch: ripetere la misura su U1.1 con 10 kΩ tra U1.1 e U1.2.
+- [x] U1.6 confermato come uscita IR del lato LED.
+- [ ] Touch su GPIO1: provare *Pushbutton inverted*; se l'impulso è troppo breve (< 50 ms) assegnare lo stesso preset `{"on":"t"}` a pressione breve, lunga e doppia.
 - [x] Strip 1 sul tavolo: tensioni misurate su U1.1, U1.2, U1.3 e U1.6.
 - [ ] Verificare che non ci siano corti tra le piazzole e tra VIN e GND.
 - [ ] Con la scheda **estratta**, praticare il foro da 5 mm e togliere le sbavature.
