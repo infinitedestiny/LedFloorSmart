@@ -10,7 +10,7 @@ L'ESP32 (18 mm) non entra nel tubo (17,7 mm esterni). Sta in una clip a "C" diet
 - filo sottile: 30 AWG per i segnali, 26 AWG per 5 V e massa
 - nastro Kapton, flussante, alcool isopropilico
 - alimentatore USB 5 V, 3 A
-- facoltativo: biadesivo sottile
+- biadesivo sottile o silicone neutro, per tenere ferma la clip
 
 ## Prima di forare
 
@@ -33,5 +33,6 @@ L'ESP32 (18 mm) non entra nel tubo (17,7 mm esterni). Sta in una clip a "C" diet
 5. Inserisci l'ESP32 con **antenna (componente rosso) in alto** e USB-C in basso; il condensatore va sotto.
 6. Prima di chiudere, verifica che `VIN` e `−` non siano in corto.
 7. Fai scorrere il coperchio dall'alto fino allo scatto.
+8. **Solo a collaudo finito**, blocca la clip con un punto di silicone neutro o di biadesivo per lato, tra clip e tubo, lontano da foro e fili. Niente colla cianoacrilica: per estrarre la scheda la clip deve potersi staccare.
 
 Per usare di nuovo la USB-C: scollega la lampada, togli il coperchio e sposta il condensatore. Gli aggiornamenti normali si fanno via Wi-Fi.

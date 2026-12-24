@@ -23,18 +23,18 @@ Altro: [preset WLED](wled/presets.json) · [file di stampa 3D](stampa3d/) · [fo
 - [x] ricevitori IR individuati: tutti e due sulla piazzola 3
 - [ ] codici del telecomando
 - [ ] configurazione WLED definitiva
-- [ ] clip stampata e montaggio
+- [x] clip stampata e provata sul tubo: va bene, con un punto di colla
+- [ ] montaggio
 - [ ] taratura e collaudo
 
 ## Cosa manca, in ordine
 
 1. **WLED:** applicare la [configurazione](docs/04-wled.md) e caricare [presets.json](wled/presets.json), poi fare le verifiche in fondo alla guida.
 2. **Telecomando:** leggere i 21 codici con l'ESP32 collegato al PC, creare `ir.json` e provarlo.
-3. **Clip:** stamparla e provarla sul tubo, correggendo le quote se serve.
-4. **Montaggio:** foro da 5 mm, fili accorciati, condensatore da 470 µF, chiusura. Vedi [guida](docs/03-stampa-e-montaggio.md).
-5. **Taratura del bianco** con le tre strip montate: circa 1350 lux, mai oltre 1600.
-6. **Collaudo:** un'ora al massimo controllando le temperature, Wi-Fi a lampada chiusa, telecomando dal divano.
-7. **Finitura:** Home Assistant, blocco degli aggiornamenti con password, backup della configurazione.
+3. **Montaggio:** foro da 5 mm, fili accorciati, condensatore da 470 µF, chiusura. Vedi [guida](docs/03-stampa-e-montaggio.md).
+4. **Taratura del bianco** con le tre strip montate: circa 1350 lux, mai oltre 1600.
+5. **Collaudo:** un'ora al massimo controllando le temperature, Wi-Fi a lampada chiusa, telecomando dal divano.
+6. **Finitura:** punto di colla sulla clip, Home Assistant, blocco degli aggiornamenti con password, backup della configurazione.
 
 ## Avvertenze
 

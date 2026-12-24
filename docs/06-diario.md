@@ -54,6 +54,10 @@ A scheda alimentata: 3,3 V sul capo + di C8 e 3,3 V su U1.3 a riposo. Il percors
 
 Telecomando: 21 tasti, pila CR2025, etichetta "IAN 523763_2601", "14181605L-TR", Briloner Leuchten.
 
+## Prova della clip (24/12/2026)
+
+Prima stampa: presa sul tubo abbastanza buona, da rinforzare con un punto di colla. Coperchio un po' lento, accettabile. Quote del modello lasciate invariate.
+
 ## Correzioni
 
 - Per il touch era stata indicata una resistenza da 10 kΩ tra le piazzole 1 e 2: non va montata, spinge il segnale verso 3,3 V.

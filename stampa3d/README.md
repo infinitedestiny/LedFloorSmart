@@ -23,8 +23,11 @@ Non usare filamenti con carbonio o metallo: schermano il Wi-Fi.
 
 | Problema | Correzione |
 |---|---|
-| Presa lenta sul tubo | striscia sottile di biadesivo |
+| Presa lenta sul tubo | un punto di silicone neutro o di biadesivo per lato |
 | Presa troppo stretta | aumentare `tube_d` di 0,1–0,2 mm in `clip.part.txt` |
 | Coperchio duro | aumentare `play` di 0,05–0,1 mm in `lid.part.txt` |
+| Coperchio lento | un pezzetto di nastro nella guida, oppure ridurre `play` di 0,05–0,1 mm e ristampare solo il coperchio |
 
-Misure: 23 mm di larghezza, 45 mm di altezza, sporge circa 12 mm dietro il tubo. Il modello **non è ancora stato provato dal vero**.
+Misure: 23 mm di larghezza, 45 mm di altezza, sporge circa 12 mm dietro il tubo.
+
+**Prima stampa, 24/12/2026** (`tube_d` 17,8, `play` 0,25): la clip va abbastanza bene sul tubo, meglio con un punto di colla. Il coperchio si sfila un po' facilmente, ma è accettabile: si infila dall'alto, quindi a lampada in piedi il peso lo tiene chiuso.
