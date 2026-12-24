@@ -43,8 +43,20 @@ Continuità a lampada scollegata. Gamba di uscita: sul retro quella lato `DO`, s
 
 A scheda alimentata: 3,3 V sul capo + di C8 e 3,3 V su U1.3 a riposo. Il percorso che porta i 3,3 V ai ricevitori non è stato trovato, ma non serve aggiungere fili. La risposta al telecomando è ancora da provare.
 
+## Prove con WLED sul banco (24/12/2026)
+
+| Funzione | Esito |
+|---|---|
+| Bianco caldo, GPIO3 | si accende; all'inizio sembrava guasto, mancava la scelta dell'effetto sul segmento |
+| Touch, GPIO1 | funziona; affidabilità su molti tocchi non ancora contata |
+| Segmenti | spariscono al riavvio: vanno salvati in un preset caricato all'avvio |
+| Telecomando, GPIO0 | codici non ancora letti |
+
+Telecomando: 21 tasti, pila CR2025, etichetta "IAN 523763_2601", "14181605L-TR", Briloner Leuchten.
+
 ## Correzioni
 
+- Per il touch era stata indicata una resistenza da 10 kΩ tra le piazzole 1 e 2: non va montata, spinge il segnale verso 3,3 V.
 - U1.6 non è il ricevitore IR lato LED: i due ricevitori sono uniti su U1.3. GPIO0 va quindi sulla piazzola 3.
 - R9 vale 1 kΩ, non 200 Ω: la sigla "102" era stata letta capovolta.
 - Le prime letture in lux erano sbagliate e sono state sostituite.

@@ -19,3 +19,4 @@ Copie senza metadati di posizione.
 | [13-scheda-originale.jpg](13-scheda-originale.jpg) | scheda di controllo con U1 |
 | [14-scheda-senza-u1.jpg](14-scheda-senza-u1.jpg) | scheda dopo la rimozione di U1 |
 | [15-esp32c3-fronte.jpg](15-esp32c3-fronte.jpg), [16-esp32c3-retro.jpg](16-esp32c3-retro.jpg) | ESP32-C3 SuperMini |
+| [17-telecomando.jpg](17-telecomando.jpg) | telecomando originale, 21 tasti |

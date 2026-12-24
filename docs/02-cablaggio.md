@@ -20,7 +20,7 @@ Tutti i pin sono sullo stesso lato del SuperMini. Condensatore da 470 µF / 10 V
 - **Solo 5 V.** Tensioni maggiori danneggiano LED ed ESP32.
 - **Piazzola 6 scollegata:** la funzione non è nota. I due ricevitori IR sono già uniti sulla piazzola 3, quindi basta un filo.
 - **Dati collegati direttamente**, senza resistenza in serie: così è stata fatta la prova riuscita.
-- **Touch:** se il segnale è incerto, aggiungere 10 kΩ tra le piazzole 1 e 2.
+- **Touch:** nessuna resistenza aggiuntiva. WLED usa quella interna verso massa.
 
 ## Se una piazzola si stacca
 

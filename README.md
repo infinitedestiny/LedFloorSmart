@@ -13,18 +13,29 @@ Conversione a [WLED](https://kno.wled.ge/) della lampada da terra Livarno (LIDL)
 5. [Taratura e collaudo](docs/05-taratura-e-collaudo.md)
 6. [Diario delle misure](docs/06-diario.md)
 
-Altro: [file di stampa 3D](stampa3d/) · [foto](immagini/)
+Altro: [preset WLED](wled/presets.json) · [file di stampa 3D](stampa3d/) · [foto](immagini/)
 
 ## Stato
 
 - [x] analisi della scheda e verifica col tester
-- [x] RGB comandati da WLED
-- [x] microcontrollore originale rimosso
-- [ ] prova del bianco caldo su GPIO3
-- [ ] prova del touch su GPIO1
-- [ ] codici del telecomando e file `ir.json`
-- [ ] clip stampata e provata sul tubo
-- [ ] foro, montaggio definitivo e taratura del bianco
+- [x] microcontrollore originale rimosso, fili saldati
+- [x] RGB, bianco caldo e touch comandati da WLED, sul banco
+- [x] ricevitori IR individuati: tutti e due sulla piazzola 3
+- [ ] codici del telecomando
+- [ ] configurazione WLED definitiva
+- [ ] clip stampata e montaggio
+- [ ] taratura e collaudo
+
+## Cosa manca, in ordine
+
+1. **WLED:** applicare la [configurazione](docs/04-wled.md) e caricare [presets.json](wled/presets.json), poi fare le verifiche in fondo alla guida.
+2. **Telecomando:** leggere i 21 codici con l'ESP32 collegato al PC, creare `ir.json` e provarlo.
+3. **Microfono, da decidere prima della stampa definitiva:** per gli effetti musicali serve un INMP441, e la clip attuale non ha il vano per contenerlo.
+4. **Clip:** stamparla e provarla sul tubo, correggendo le quote se serve.
+5. **Montaggio:** foro da 5 mm, fili accorciati, condensatore da 470 µF, chiusura. Vedi [guida](docs/03-stampa-e-montaggio.md).
+6. **Taratura del bianco** con le tre strip montate: circa 1350 lux, mai oltre 1600.
+7. **Collaudo:** un'ora al massimo controllando le temperature, Wi-Fi a lampada chiusa, telecomando dal divano.
+8. **Finitura:** Home Assistant, blocco degli aggiornamenti con password, backup della configurazione.
 
 ## Avvertenze
 

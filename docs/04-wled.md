@@ -1,10 +1,28 @@
 # 4. Configurazione WLED
 
-Versione di riferimento: 16.0.1, installata da [install.wled.me](https://install.wled.me) con Chrome o Edge.
+Versione di riferimento: 16.0.1, installata da [install.wled.me](https://install.wled.me) con Chrome o Edge. Le voci sono quelle delle pagine di configurazione di questa versione.
+
+Il file [wled/presets.json](../wled/presets.json) contiene i preset pronti. È stato controllato sul codice di WLED ma **non ancora provato sulla lampada**.
+
+## Ordine consigliato
+
+1. *Security & Updates* → **Backup presets** e **Backup configuration**.
+2. *LED Preferences* come sotto, poi **Save**.
+3. *Security & Updates* → **Restore presets** con `wled/presets.json`. **Sostituisce tutti i preset esistenti.**
+4. *Time & Macros*: assegnare il preset 10 al touch.
+5. Togliere e ridare corrente, poi fare le [verifiche](#verifiche).
 
 ## LED Preferences
 
-Imposta **per prima cosa** *Global brightness factor* a **30%** (vedi [taratura](05-taratura-e-collaudo.md)).
+### LED setup
+
+| Voce | Valore | Perché |
+|---|---|---|
+| Global brightness factor | **30%**, fino alla [taratura](05-taratura-e-collaudo.md) | unico limite che agisce sul bianco |
+| Enable automatic brightness limiter | sì | protegge l'alimentazione, solo per gli RGB |
+| Maximum PSU Current | **1000 mA** | lascia margine al bianco |
+| Use per-output limiter | no | c'è una sola uscita digitale |
+| Make a segment for each output | sì | crea da solo i segmenti RGB e bianco |
 
 | | Uscita 1 | Uscita 2 |
 |---|---|---|
@@ -13,39 +31,131 @@ Imposta **per prima cosa** *Global brightness factor* a **30%** (vedi [taratura]
 | Inizio | 0 | 72 |
 | Lunghezza | 72 | 1 |
 | Ordine colori | GRB | — |
-| Limite di corrente | 1000 mA | non disponibile |
+| Auto-calculate W channel | — | **None** |
+| Clock | — | **Slowest** |
+
+- **None** fa comparire il cursore del bianco nel segmento. *Global override for Auto-calculate white* deve restare *Disabled*.
+- **Slowest** è la frequenza PWM più bassa. Il MOSFET è pilotato attraverso 1 kΩ e commuta lentamente: con meno commutazioni dovrebbe scaldare meno e regolare meglio alle luci basse. È una stima, da confermare a occhio: se si nota sfarfallio, tornare a *Normal*.
+
+### Color & White
+
+*Use Gamma correction for color*: sì. *for brightness*: no.
+
+### Hardware setup
+
+| Voce | Valore |
+|---|---|
+| Pulsante 0 | GPIO **1**, **Pushbutton inverted** |
+| Altri pulsanti | nessuno, soprattutto su GPIO 0 |
+| Disable internal pull-up/down | no |
+| Touch threshold | 32, non ha effetto sul C3 |
+| IR GPIO | **0**, **JSON remote** |
+| Relay GPIO | nessuno |
+
+### General settings
+
+| Voce | Valore | Perché |
+|---|---|---|
+| Turn LEDs on after power up/reset | **no** | dopo un blackout la lampada resta spenta |
+| Bootup brightness | 128 | luminosità alla prima accensione |
+| Apply preset at boot | **1** | ricrea i segmenti, che WLED non conserva da solo |
+
+Se la lampada è comandata da una presa intelligente e deve accendersi quando arriva corrente, impostare il preset **2** all'avvio e *Turn LEDs on* a sì.
 
 ## Segmenti
 
-| Nome | Inizio | Fine |
-|---|---|---|
-| RGB | 0 | 72 |
-| Bianco caldo | 72 | 73 |
+| ID | Nome | Inizio | Fine |
+|---|---|---|---|
+| 0 | RGB | 0 | 72 |
+| 1 | Bianco caldo | 72 | 73 |
 
-Il numero finale è escluso. Il LED 0 è in alto: per effetti che salgono dal basso, attivare *Reverse direction* sul segmento RGB.
+Il numero finale è escluso. Il LED 0 è in alto: per effetti che salgono dal basso serve *Reverse direction* sul segmento RGB.
+
+## Preset
+
+| ID | Nome | Cosa fa |
+|---|---|---|
+| 1 | Avvio | prepara i segmenti e il bianco, **senza accendere** |
+| 2 | Bianco caldo | solo bianco |
+| 10 | Touch | accende o spegne |
+| 11–18 | Rosso, Verde, Blu, Arancio, Verde chiaro, Azzurro, Giallo, Viola | colore fisso, bianco spento |
+| 20 | Cambio colore | Colorloop |
+| 21 | Sfumature | Blends |
+| 22 | Arcobaleno | Rainbow |
+| 23 | Aurora | Aurora |
+| 24 | Fuoco | Fire 2012, dal basso verso l'alto |
+| 25 | Onde | Colorwaves |
+
+I preset non cambiano la luminosità scelta e **non accendono mai bianco e RGB insieme**, così l'assorbimento resta basso.
+
+Per modificarne uno: cambiare la lampada, poi risalvarlo **con lo stesso ID** e *Save segment bounds* spuntata. Nei preset 1 e 10 non va salvato lo stato corrente, altrimenti smettono di fare il loro lavoro.
 
 ## Touch
 
-Pulsante su GPIO **1**, tipo **Pushbutton inverted**. Se un pulsante è assegnato a GPIO 0 va tolto, perché serve per l'IR.
+In *Time & Macros*, *Button Action Presets*: preset **10** per pressione **breve, lunga e doppia**, tutte e tre uguali. Serve per due motivi:
 
-Il touch dà un impulso breve, e WLED scarta quelli sotto i 50 ms. Se i tocchi non vengono riconosciuti:
+- WLED reagisce subito, mentre di norma scarta gli impulsi sotto i 50 ms;
+- **evita un ripristino accidentale:** sul pulsante 0 senza preset, un segnale alto per oltre 5 secondi apre l'access point e oltre 10 secondi **cancella tutta la configurazione**.
 
-1. crea un preset (per esempio il 10) con questo comando API:
-   ```json
-   {"on":"t"}
-   ```
-2. in *Time & Macros* assegna **lo stesso preset** a pressione breve, lunga e doppia. In questo caso WLED reagisce subito, senza attendere i 50 ms.
+Il touch va configurato come **primo pulsante** (0): il secondo, senza preset, cambia effetto invece di accendere.
 
 ## Telecomando IR
 
-GPIO **0**, tipo **JSON remote**. I codici si leggono dalla porta seriale: da install.wled.me, *Logs & Console*, premendo un tasto compare `IR recv: 0x…`.
+![Telecomando](../immagini/17-telecomando.jpg)
 
-| Tasto | Codice |
+I codici si leggono dalla porta seriale, a LED spenti: a ogni tasto compare `IR recv: 0x…`. `0xFFFFFFFF` indica solo la ripetizione. Con i codici si compila `ir.json`, che si carica da *LED Preferences*, voce *JSON file*.
+
+| N. | Tasto | Comando previsto | Codice |
+|---|---|---|---|
+| 1 | ON | `{"on":true}` | |
+| 2 | OFF | `{"on":false}` | |
+| 3 | timer | dissolvenza in 30 minuti: `{"nl":{"on":true,"dur":30,"mode":1,"tbri":0}}` | |
+| 4 | R | preset 11 | |
+| 5 | G | preset 12 | |
+| 6 | B | preset 13 | |
+| 7 | rosso-arancio | preset 14 | |
+| 8 | verde chiaro | preset 15 | |
+| 9 | azzurro | preset 16 | |
+| 10 | giallo | preset 17 | |
+| 11 | W | preset 2 | |
+| 12 | viola | preset 18 | |
+| 13 | freccia su | `!incBri` | |
+| 14 | nota musicale | effetto successivo: `{"ps":"20~25~"}` | |
+| 15 | freccia giù | `!decBri` | |
+| 16 | ruota a spicchi | preset 20 | |
+| 17 | sfumatura scura | preset 21 | |
+| 18 | sfumatura vivace | preset 22 | |
+| 19 | arcobaleno con frecce | preset 23 | |
+| 20 | anello colorato | preset 24 | |
+| 21 | arcobaleno, ultimo tasto | preset 25 | |
+
+I tasti richiamano i preset: per cambiare colore o effetto basta modificare il preset, senza toccare `ir.json`.
+
+## Wi-Fi e rete
+
+| Voce | Valore |
 |---|---|
-| da rilevare | |
+| mDNS address | un nome facile, per esempio `lampada` → `http://lampada.local` |
+| AP password | **cambiarla**: quella predefinita è pubblica |
+| AP opens | *No connection after boot* |
+| Disable WiFi sleep | sì, risposta più pronta |
+| Max. TX power | lasciare il valore attuale; se il Wi-Fi è instabile, su questa scheda provare 8,5 dBm |
 
-`0xFFFFFFFF` indica solo la ripetizione. Con i codici si compila il file `ir.json`, da caricare nell'ESP32 dalla pagina `/edit`.
+Dal router è utile assegnare alla lampada un **IP fisso**.
+
+In *Time & Macros*: *Get time from NTP server* e fuso **CET/CEST**, se si vogliono accensioni a orario.
+
+In *Security & Updates*, a lavoro finito: *Lock wireless (OTA) software update* con una propria password.
 
 ## Home Assistant
 
-L'integrazione WLED di solito rileva la lampada da sola quando è sulla stessa rete. RGB e bianco caldo compaiono come segmenti separati.
+L'integrazione WLED di solito rileva la lampada da sola sulla stessa rete. RGB e bianco caldo compaiono come luci separate, una per segmento, e i preset come elenco selezionabile. Per la luce di tutti i giorni conviene richiamare i preset, che spengono da soli l'altro segmento.
+
+## Verifiche
+
+- [ ] dopo aver tolto e ridato corrente: lampada **spenta**, due segmenti con i loro nomi
+- [ ] un tocco: si accende il bianco caldo; un altro: si spegne
+- [ ] preset 11: si accendono gli RGB e il bianco si spegne
+- [ ] preset 2: succede il contrario
+- [ ] preset 24: il fuoco sale dal basso
+- [ ] bianco al minimo e al massimo: nessuno sfarfallio

@@ -10,7 +10,7 @@ L'ESP32 (18 mm) non entra nel tubo (17,7 mm esterni). Sta in una clip a "C" diet
 - filo sottile: 30 AWG per i segnali, 26 AWG per 5 V e massa
 - nastro Kapton, flussante, alcool isopropilico
 - alimentatore USB 5 V, 3 A
-- facoltativi: resistenza 10 kΩ (touch), biadesivo sottile
+- facoltativo: biadesivo sottile
 
 ## Prima di forare
 
