@@ -26,7 +26,7 @@ Non usare filamenti con carbonio o metallo: schermano il Wi-Fi.
 | Presa lenta sul tubo | un punto di silicone neutro o di biadesivo per lato |
 | Presa troppo stretta | aumentare `tube_d` di 0,1–0,2 mm in `clip.part.txt` |
 | Coperchio duro | aumentare `play` di 0,05–0,1 mm in `lid.part.txt` |
-| Coperchio lento | un pezzetto di nastro nella guida, oppure ridurre `play` di 0,05–0,1 mm e ristampare solo il coperchio |
+| Coperchio lento | stampare i due coperchi più stretti in [prova-coperchi/](prova-coperchi/), oppure un pezzetto di nastro nella guida |
 
 Misure: 23 mm di larghezza, 45 mm di altezza, sporge circa 12 mm dietro il tubo.
 

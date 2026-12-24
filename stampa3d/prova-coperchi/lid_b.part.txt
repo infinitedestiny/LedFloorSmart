@@ -1,0 +1,59 @@
+partdown 2
+part "Coperchio" {
+  material "PETG"
+  color "#959ca4"
+  made by print(walls: 3, infill: 30)
+  or made by print(process: "SLS"), material "PA12"
+
+  // why: measured across the sloped flanks, the first print had 0.13 to 0.25 and slid out too easily
+  param play: length = 0.06 in 0.03..0.3 "Gioco nella guida"
+  // why: the pocket wall is at 9.3, so 9.7 makes each finger bend 0.4 to pass
+  param catch_x: length = 9.77 in 9.5..9.77 "Sporgenza degli scatti"
+  param high: length = 43.5 in 43..46 "Altezza"
+  let lid_y = 19.1
+  let far_y = 21.1
+
+  // Slides down the dovetail of the clip
+  sketch plate_plan on xy(0.3) { plate = polygon([[-9.98 + play, lid_y + 0.2], [9.98 - play, lid_y + 0.2], [8.903 - play, far_y], [-8.903 + play, far_y]]) }
+  plate = extrude(plate_plan, high - 0.2)
+
+  // Closes the top
+  sketch top_plan on xy(high) { outline = rect(23, 10.9, center: [0, 15.65], corner: 1) }
+  top_end = extrude(top_plan, 1.8)
+
+  // Springy fingers that hold the lid shut, and stop the board from rising
+  sketch finger_plan on xy(high + 0.1) {
+    finger = rect(1, 5, center: [8.6, 14.5])
+    pair = finger + mirror(finger, across: y)
+  }
+  fingers = extrude(finger_plan, 7.6, down: true)
+
+  // The catches
+  sketch bump_plan on xz(-16.8) {
+    bump = polygon([[9, 37], [catch_x, 38.1], [9, 38.95]])
+    pair = bump + mirror(bump, across: y)
+  }
+  bumps = extrude(bump_plan, 4.6)
+
+  // Fins that keep the antenna end of the board down
+  sketch fin_plan on xy(high + 0.1) {
+    fin = rect(1.4, 4.6, center: [6.5, 17.1])
+    pair = fin + mirror(fin, across: y)
+  }
+  fins = extrude(fin_plan, 9.8, down: true)
+
+  // Keeps the USB end of the board down
+  sketch press_plan on yz { press = polygon([[19.35, 22.2], [17.9, 20.7], [17.9, 12.5], [19.35, 12.5]]) }
+  usb_press = extrude(press_plan, 3, both: true)
+
+  // Lets the warm air of the chip out
+  sketch vent_plan on xz(-19) { vents = repeat(slot(from: [0, 24], to: [0, 32], width: 1.5), at: row(from: [-5, 0], to: [5, 0], count: 5)) }
+  vents = cut(vent_plan, depth: 3)
+
+  // One dot on the inside tells this lid from the other
+  sketch dot_plan on xz(-19.3) { dot = circle(d: 2.4, center: [0, 36]) }
+  dot = cut(dot_plan, depth: 0.6)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1])
+  frame print_bed = place(top_end.end, at: [0, 15])
+}
