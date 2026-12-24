@@ -25,7 +25,20 @@ Durante la prova Windows ha segnalato "sovratensione sulla porta USB". La lampad
 | U1.1 a riposo | 0,1 V |
 | U1.1 al tocco | impulso, letto dal tester come circa 1–1,8 V; torna subito a riposo |
 
+## Ricevitori IR
+
+Continuità a lampada scollegata. Gamba di uscita: sul retro quella lato `DO`, sul lato LED quella opposta a `DO`.
+
+| Tra | E | Esito |
+|---|---|---|
+| U1.4 | gamba centrale di entrambi i ricevitori | suona |
+| U1.3 | gamba di uscita di entrambi i ricevitori | suona |
+| uscita del ricevitore sul retro | uscita del ricevitore lato LED | suona |
+| U1.3 | U1.6 | non suona |
+| U1.6 | tutte le gambe di entrambi i ricevitori | non suona |
+
 ## Correzioni
 
+- U1.6 non è il ricevitore IR lato LED: i due ricevitori sono uniti su U1.3. GPIO0 va quindi sulla piazzola 3.
 - R9 vale 1 kΩ, non 200 Ω: la sigla "102" era stata letta capovolta.
 - Le prime letture in lux erano sbagliate e sono state sostituite.

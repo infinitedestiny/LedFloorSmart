@@ -1,6 +1,6 @@
 # LedFloorSmart
 
-Conversione a [WLED](https://kno.wled.ge/) della lampada da terra Livarno (LIDL) con 72 LED RGB indirizzabili e bianco caldo. Un ESP32-C3 SuperMini sostituisce il microcontrollore originale e riusa MOSFET, touch e ricevitore IR della scheda.
+Conversione a [WLED](https://kno.wled.ge/) della lampada da terra Livarno (LIDL) con 72 LED RGB indirizzabili e bianco caldo. Un ESP32-C3 SuperMini sostituisce il microcontrollore originale e riusa MOSFET, touch e ricevitori IR della scheda.
 
 ![Schema dei collegamenti](immagini/schema-collegamenti.png)
 

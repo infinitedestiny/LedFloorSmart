@@ -36,7 +36,7 @@ Tra le strip ci sono 4 contatti: +5 V, massa, dati, bianco (`M`). Il loro ordine
 | U4 | regolatore a 3,3 V, siglato "662K" |
 | U6 | chip touch, disposizione come un TTP223 |
 | U5, Q2 | microfono e amplificatore, non riutilizzati |
-| — | due ricevitori IR: uno sul lato LED, uno sul retro |
+| — | due ricevitori IR, uno sul lato LED e uno sul retro, con le uscite unite su U1.3 |
 
 ### Piazzole di U1
 
@@ -46,10 +46,10 @@ Con il ricevitore IR in alto, il pin 1 è in alto a destra, accanto al pallino. 
 |---|---|---|
 | 1 | uscita touch | 0,1 V a riposo, breve impulso alto al tocco |
 | 2 | alimentazione | 3,3 V |
-| 3 | ricevitore IR sul retro | continuità con il piedino lato `DO`; 3,3 V a riposo |
+| 3 | uscita di entrambi i ricevitori IR | continuità con la gamba di uscita di tutti e due; 3,3 V a riposo |
 | 4 | massa | continuità con `−` |
 | 5 | dati RGB | 1 kΩ verso `DO` |
-| 6 | ricevitore IR lato LED | 3,3 V a riposo; 6 MΩ verso il pin 2 |
+| 6 | sconosciuta, non collegare | 3,3 V a riposo; 6 MΩ verso il pin 2; nessuna continuità con i ricevitori IR né con il pin 3 |
 | 7 | PWM bianco caldo | 1 kΩ verso il gate di Q1 |
 | 8 | audio del microfono | solo dedotto dalle piste |
 
