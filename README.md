@@ -49,20 +49,18 @@ Altro: [preset WLED](wled/presets.json) · [telecomando](wled/ir.json) · [file 
 - [x] microcontrollore originale rimosso, fili saldati
 - [x] RGB, bianco caldo e touch comandati da WLED, sul banco
 - [x] ricevitori IR individuati: tutti e due sulla piazzola 3
-- [x] codici del telecomando letti, [ir.json](wled/ir.json) pronto
-- [ ] configurazione WLED definitiva
+- [x] configurazione WLED applicata, [preset](wled/presets.json) caricati
+- [x] telecomando originale funzionante con [ir.json](wled/ir.json)
 - [x] clip stampata e provata sul tubo: va bene, con un punto di colla
 - [ ] montaggio
 - [ ] taratura e collaudo
 
 ## Cosa manca, in ordine
 
-1. **WLED:** applicare la [configurazione](docs/04-wled.md) e caricare [presets.json](wled/presets.json), poi fare le verifiche in fondo alla guida.
-2. **Telecomando:** caricare [ir.json](wled/ir.json) in WLED e provare i 21 tasti.
-3. **Montaggio:** foro da 5 mm, fili accorciati, condensatore da 470 µF, chiusura. Vedi [guida](docs/03-stampa-e-montaggio.md).
-4. **Taratura del bianco** con le tre strip montate: circa 1350 lux, mai oltre 1600.
-5. **Collaudo:** un'ora al massimo controllando le temperature, Wi-Fi a lampada chiusa, telecomando dal divano.
-6. **Finitura:** punto di colla sulla clip, Home Assistant, blocco degli aggiornamenti con password, backup della configurazione.
+1. **Montaggio:** foro da 5 mm, fili accorciati, condensatore da 470 µF, chiusura. Vedi [guida](docs/03-stampa-e-montaggio.md).
+2. **Taratura del bianco** con le tre strip montate: circa 1350 lux, mai oltre 1600.
+3. **Collaudo:** un'ora al massimo controllando le temperature, Wi-Fi a lampada chiusa, telecomando dal divano.
+4. **Finitura:** punto di colla sulla clip, Home Assistant, blocco degli aggiornamenti con password, backup della configurazione.
 
 ## Avvertenze
 

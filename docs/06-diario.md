@@ -50,9 +50,13 @@ A scheda alimentata: 3,3 V sul capo + di C8 e 3,3 V su U1.3 a riposo. Il percors
 | Bianco caldo, GPIO3 | si accende; all'inizio sembrava guasto, mancava la scelta dell'effetto sul segmento |
 | Touch, GPIO1 | funziona; affidabilità su molti tocchi non ancora contata |
 | Segmenti | spariscono al riavvio: vanno salvati in un preset caricato all'avvio |
-| Telecomando, GPIO0 | ricevitori funzionanti: 21 tasti, 21 codici diversi letti il 26/12/2026; `ir.json` ancora da provare |
+| Telecomando, GPIO0 | ricevitori funzionanti: 21 tasti, 21 codici diversi letti il 26/12/2026 |
 
 Telecomando: 21 tasti, pila CR2025, etichetta "IAN 523763_2601", "14181605L-TR", Briloner Leuchten.
+
+## Configurazione definitiva (26/12/2026)
+
+Applicate le impostazioni della [guida](04-wled.md) e caricati `presets.json` e `ir.json`: tutto funziona. Il bianco è ancora limitato al valore di partenza, in attesa della taratura.
 
 ## Prova della clip (24/12/2026)
 

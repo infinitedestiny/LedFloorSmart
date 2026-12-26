@@ -2,7 +2,7 @@
 
 Versione di riferimento: 16.0.1, installata da [install.wled.me](https://install.wled.me) con Chrome o Edge. Le voci sono quelle delle pagine di configurazione di questa versione.
 
-Il file [wled/presets.json](../wled/presets.json) contiene i preset pronti. È stato controllato sul codice di WLED ma **non ancora provato sulla lampada**.
+Il file [wled/presets.json](../wled/presets.json) contiene i preset pronti. Caricato e provato sulla lampada il 26/12/2026: funziona.
 
 ## Ordine consigliato
 
