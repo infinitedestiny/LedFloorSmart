@@ -7,7 +7,7 @@
 | Pezzo nero superiore | Ø 17,7 mm, 56,6 mm + 8 mm di tappino, fessura 9,9 mm |
 | LED RGB, dall'alto | 23 + 25 + 24 = 72 |
 | `DO` a lampada spenta | circa 0,6 V |
-| Bianco massimo | 1600 lux a circa 200 mm, con foglio |
+| Bianco massimo | 1600 lux a circa 200 mm, con foglio: **lettura dubbia**, non usarla come limite |
 
 ## Prova RGB (24/12/2026): riuscita
 
@@ -67,4 +67,4 @@ Prima stampa: presa sul tubo abbastanza buona, da rinforzare con un punto di col
 - Per il touch era stata indicata una resistenza da 10 kΩ tra le piazzole 1 e 2: non va montata, spinge il segnale verso 3,3 V.
 - U1.6 non è il ricevitore IR lato LED: i due ricevitori sono uniti su U1.3. GPIO0 va quindi sulla piazzola 3.
 - R9 vale 1 kΩ, non 200 Ω: la sigla "102" era stata letta capovolta.
-- Le prime letture in lux erano sbagliate e sono state sostituite.
+- Le letture in lux non sono coerenti tra loro (80–250 e poi 1600 con lo stesso foglio): il limite del bianco si basa ora sulla corrente.

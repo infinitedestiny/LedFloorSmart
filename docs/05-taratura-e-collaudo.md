@@ -4,25 +4,26 @@
 
 I bianchi hanno solo 10 Ω in serie: a PWM 100% la corrente teorica è di diversi ampere, contro 1,8 A dichiarati per tutta la lampada. **Il limitatore di WLED agisce solo sui LED digitali, non sull'uscita PWM.** Si usa quindi *Global brightness factor*, che riduce anche gli RGB.
 
-| Brightness factor | PWM massimo del bianco (circa) |
-|---|---|
-| 30% | 6% |
-| 40% | 11% |
-| 50% | 18% |
-| 60% | 28% |
+| Brightness factor, barra al massimo | PWM del bianco (circa) | Corrente stimata del solo bianco |
+|---|---|---|
+| 30% | 6% | 0,8 A |
+| 40% | 11% | 1,5 A |
+| 50% | 18% | 2,5 A |
+| 70% | 41% | oltre 5 A |
 
-La potenza cala molto più in fretta del cursore: con il limite al 30% e il cursore a metà, il bianco è a circa il 2% e può sembrare spento.
+La corrente è una **stima prudente, non una misura**: circa 72 LED bianchi (numero dedotto dalle foto), ognuno con 10 Ω e circa 0,19 A a PWM pieno.
 
-## Taratura con il luxmetro
+Il fattore si moltiplica con la barra della luminosità di WLED, che all'accensione parte da metà. La potenza cala molto più in fretta del cursore: con il fattore al 30% e la barra a metà, il bianco è a circa il 2% e può sembrare spento.
 
-Riferimento, misurato con il firmware originale: **1600 lux** a circa 200 mm, con foglio di carta davanti al telefono (app Fotometro, iPhone). Vale solo come confronto.
+## Taratura
 
-1. Tutte e tre le strip montate, preset 2 (solo bianco), luminosità al massimo.
-2. Stanza buia, stesso foglio, stessa distanza, stesso caricatore, solo bianco acceso.
-3. Parti da 30% e leggi i lux.
-4. Sali a piccoli passi fino a circa **1350 lux**. Non superare 1600.
+1. Tutte e tre le strip montate, preset 2 (solo bianco), barra al massimo.
+2. Senza misurare la corrente, **non superare il 40%**.
+3. Per salire oltre, misurare la corrente con un tester USB tra caricatore e lampada: circa **1,5 A** con il solo bianco, mai oltre 1,8 A.
 
 Bianco e RGB si sommano: evitare preset con entrambi al massimo.
+
+**Perché non si usano i lux:** con il firmware originale erano stati letti 1600 lux a circa 200 mm con un foglio davanti al telefono, ma pochi minuti prima le letture erano 400–600 senza foglio e 80–250 con il foglio. Valori così diversi non sono un riferimento affidabile, e la scheda originale non si può più misurare.
 
 ## Collaudo
 

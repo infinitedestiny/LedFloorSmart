@@ -58,7 +58,7 @@ Altro: [preset WLED](wled/presets.json) · [telecomando](wled/ir.json) · [file 
 ## Cosa manca, in ordine
 
 1. **Montaggio:** foro da 5 mm, fili accorciati, condensatore da 470 µF, chiusura. Vedi [guida](docs/03-stampa-e-montaggio.md).
-2. **Taratura del bianco** con le tre strip montate: circa 1350 lux, mai oltre 1600.
+2. **Taratura del bianco** con le tre strip montate: fattore al 40% al massimo, oltre solo misurando la corrente. Vedi [guida](docs/05-taratura-e-collaudo.md).
 3. **Collaudo:** un'ora al massimo controllando le temperature, Wi-Fi a lampada chiusa, telecomando dal divano.
 4. **Finitura:** punto di colla sulla clip, Home Assistant, blocco degli aggiornamenti con password, backup della configurazione.
 
