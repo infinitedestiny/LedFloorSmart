@@ -2,6 +2,34 @@
 
 Conversione a [WLED](https://kno.wled.ge/) della lampada da terra Livarno (LIDL) con 72 LED RGB indirizzabili e bianco caldo. Un ESP32-C3 SuperMini sostituisce il microcontrollore originale e riusa MOSFET, touch e ricevitori IR della scheda.
 
+## La lampada
+
+È la "LED Floor Lamp" Livarno venduta da LIDL: 124 cm, alimentazione USB 5 V, 9 W e 900 lm dichiarati, con telecomando e tasto touch in cima.
+
+<p align="center">
+  <img src="immagini/readme/confezione.jpg" height="300" alt="Scatola della lampada Livarno LED Floor Lamp">
+  <img src="immagini/readme/telecomando.jpg" height="300" alt="Telecomando originale a 21 tasti">
+  <img src="immagini/readme/base.jpg" height="300" alt="Base tonda con cavo USB">
+</p>
+
+Smontata: profili neri, diffusori bianchi, una delle tre strip LED, il pezzo superiore con il tappino touch e, a sinistra, l'ESP32-C3.
+
+<p align="center">
+  <img src="immagini/readme/pezzi.jpg" width="800" alt="Pezzi della lampada smontata sul tavolo">
+</p>
+
+Dentro: la strip con LED RGB e bianchi alternati, la scheda originale senza il suo microcontrollore e l'ESP32-C3 che lo sostituisce.
+
+<p align="center">
+  <img src="immagini/readme/strip.jpg" height="300" alt="Strip LED con il disco touch">
+  <img src="immagini/readme/scheda.jpg" height="300" alt="Scheda originale dopo la rimozione di U1">
+  <img src="immagini/readme/esp32.jpg" height="300" alt="ESP32-C3 SuperMini">
+</p>
+
+Tutte le foto, a dimensione intera, sono in [immagini](immagini/).
+
+## Collegamenti
+
 ![Schema dei collegamenti](immagini/schema-collegamenti.png)
 
 ## Guide
