@@ -103,31 +103,33 @@ Il touch va configurato come **primo pulsante** (0): il secondo, senza preset, c
 
 ![Telecomando](../immagini/17-telecomando.jpg)
 
-I codici si leggono dalla porta seriale, a LED spenti: a ogni tasto compare `IR recv: 0x…`. `0xFFFFFFFF` indica solo la ripetizione. Con i codici si compila `ir.json`, che si carica da *LED Preferences*, voce *JSON file*.
+**File pronto: [ir.json](../wled/ir.json).** Si carica da *LED Preferences*, voce *JSON file*, dopo aver ripristinato [presets.json](../wled/presets.json), perché quasi tutti i tasti richiamano i preset.
 
-| N. | Tasto | Comando previsto | Codice |
+Codici letti il 26/12/2026 dalla porta seriale, dove a ogni tasto compare `IR recv: 0x…`. `0xFFFFFFFF` indica solo la ripetizione.
+
+| N. | Tasto | Comando | Codice |
 |---|---|---|---|
-| 1 | ON | `{"on":true}` | |
-| 2 | OFF | `{"on":false}` | |
-| 3 | timer | dissolvenza in 30 minuti: `{"nl":{"on":true,"dur":30,"mode":1,"tbri":0}}` | |
-| 4 | R | preset 11 | |
-| 5 | G | preset 12 | |
-| 6 | B | preset 13 | |
-| 7 | rosso-arancio | preset 14 | |
-| 8 | verde chiaro | preset 15 | |
-| 9 | azzurro | preset 16 | |
-| 10 | giallo | preset 17 | |
-| 11 | W | preset 2 | |
-| 12 | viola | preset 18 | |
-| 13 | freccia su | `!incBri` | |
-| 14 | nota musicale | effetto successivo: `{"ps":"20~25~"}` | |
-| 15 | freccia giù | `!decBri` | |
-| 16 | ruota a spicchi | preset 20 | |
-| 17 | sfumatura scura | preset 21 | |
-| 18 | sfumatura vivace | preset 22 | |
-| 19 | arcobaleno con frecce | preset 23 | |
-| 20 | anello colorato | preset 24 | |
-| 21 | arcobaleno, ultimo tasto | preset 25 | |
+| 1 | ON | `{"on":true}` | `0xFFA25D` |
+| 2 | OFF | `{"on":false}` | `0xFF629D` |
+| 3 | timer | dissolvenza in 30 minuti: `{"nl":{"on":true,"dur":30,"mode":1,"tbri":0}}` | `0xFFE21D` |
+| 4 | R | preset 11 | `0xFF22DD` |
+| 5 | G | preset 12 | `0xFF02FD` |
+| 6 | B | preset 13 | `0xFFC23D` |
+| 7 | rosso-arancio | preset 14 | `0xFFE01F` |
+| 8 | verde chiaro | preset 15 | `0xFFA857` |
+| 9 | azzurro | preset 16 | `0xFF906F` |
+| 10 | giallo | preset 17 | `0xFF6897` |
+| 11 | W | preset 2 | `0xFF9867` |
+| 12 | viola | preset 18 | `0xFFB04F` |
+| 13 | freccia su | `!incBri` | `0xFF30CF` |
+| 14 | nota musicale | effetto successivo: `{"ps":"20~25~"}` | `0xFF18E7` |
+| 15 | freccia giù | `!decBri` | `0xFF7A85` |
+| 16 | ruota a spicchi | preset 20 | `0xFF10EF` |
+| 17 | sfumatura scura | preset 21 | `0xFF38C7` |
+| 18 | sfumatura vivace | preset 22 | `0xFF5AA5` |
+| 19 | arcobaleno con frecce | preset 23 | `0xFF42BD` |
+| 20 | anello colorato | preset 24 | `0xFF4AB5` |
+| 21 | arcobaleno, ultimo tasto | preset 25 | `0xFF52AD` |
 
 I tasti richiamano i preset: per cambiare colore o effetto basta modificare il preset, senza toccare `ir.json`.
 

@@ -41,7 +41,7 @@ Continuità a lampada scollegata. Gamba di uscita: sul retro quella lato `DO`, s
 | C8, capo + | U1.2 | nessun collegamento |
 | C8, capo + | `VIN` | 10 MΩ, nessun collegamento diretto |
 
-A scheda alimentata: 3,3 V sul capo + di C8 e 3,3 V su U1.3 a riposo. Il percorso che porta i 3,3 V ai ricevitori non è stato trovato, ma non serve aggiungere fili. La risposta al telecomando è ancora da provare.
+A scheda alimentata: 3,3 V sul capo + di C8 e 3,3 V su U1.3 a riposo. Il percorso che porta i 3,3 V ai ricevitori non è stato trovato, ma non serve aggiungere fili. La risposta al telecomando è stata poi confermata il 26/12/2026.
 
 ## Prove con WLED sul banco (24/12/2026)
 
@@ -50,7 +50,7 @@ A scheda alimentata: 3,3 V sul capo + di C8 e 3,3 V su U1.3 a riposo. Il percors
 | Bianco caldo, GPIO3 | si accende; all'inizio sembrava guasto, mancava la scelta dell'effetto sul segmento |
 | Touch, GPIO1 | funziona; affidabilità su molti tocchi non ancora contata |
 | Segmenti | spariscono al riavvio: vanno salvati in un preset caricato all'avvio |
-| Telecomando, GPIO0 | codici non ancora letti |
+| Telecomando, GPIO0 | ricevitori funzionanti: 21 tasti, 21 codici diversi letti il 26/12/2026; `ir.json` ancora da provare |
 
 Telecomando: 21 tasti, pila CR2025, etichetta "IAN 523763_2601", "14181605L-TR", Briloner Leuchten.
 

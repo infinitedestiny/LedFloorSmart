@@ -1,0 +1,23 @@
+{
+"0xFFA25D":{"label":"ON","cmd":{"on":true}},
+"0xFF629D":{"label":"OFF","cmd":{"on":false}},
+"0xFFE21D":{"label":"Timer 30 min","cmd":{"nl":{"on":true,"dur":30,"mode":1,"tbri":0}}},
+"0xFF22DD":{"label":"Rosso","cmd":{"ps":11}},
+"0xFF02FD":{"label":"Verde","cmd":{"ps":12}},
+"0xFFC23D":{"label":"Blu","cmd":{"ps":13}},
+"0xFFE01F":{"label":"Rosso-arancio","cmd":{"ps":14}},
+"0xFFA857":{"label":"Verde chiaro","cmd":{"ps":15}},
+"0xFF906F":{"label":"Azzurro","cmd":{"ps":16}},
+"0xFF6897":{"label":"Giallo","cmd":{"ps":17}},
+"0xFF9867":{"label":"W bianco caldo","cmd":{"ps":2}},
+"0xFFB04F":{"label":"Viola","cmd":{"ps":18}},
+"0xFF30CF":{"label":"Su","cmd":"!incBri"},
+"0xFF18E7":{"label":"Nota: effetto successivo","cmd":{"ps":"20~25~"}},
+"0xFF7A85":{"label":"Giu","cmd":"!decBri"},
+"0xFF10EF":{"label":"Ruota a spicchi","cmd":{"ps":20}},
+"0xFF38C7":{"label":"Sfumatura scura","cmd":{"ps":21}},
+"0xFF5AA5":{"label":"Sfumatura vivace","cmd":{"ps":22}},
+"0xFF42BD":{"label":"Arcobaleno con frecce","cmd":{"ps":23}},
+"0xFF4AB5":{"label":"Anello colorato","cmd":{"ps":24}},
+"0xFF52AD":{"label":"Arcobaleno ultimo tasto","cmd":{"ps":25}}
+}

@@ -13,7 +13,7 @@ Conversione a [WLED](https://kno.wled.ge/) della lampada da terra Livarno (LIDL)
 5. [Taratura e collaudo](docs/05-taratura-e-collaudo.md)
 6. [Diario delle misure](docs/06-diario.md)
 
-Altro: [preset WLED](wled/presets.json) · [file di stampa 3D](stampa3d/) · [foto](immagini/)
+Altro: [preset WLED](wled/presets.json) · [telecomando](wled/ir.json) · [file di stampa 3D](stampa3d/) · [foto](immagini/)
 
 ## Stato
 
@@ -21,7 +21,7 @@ Altro: [preset WLED](wled/presets.json) · [file di stampa 3D](stampa3d/) · [fo
 - [x] microcontrollore originale rimosso, fili saldati
 - [x] RGB, bianco caldo e touch comandati da WLED, sul banco
 - [x] ricevitori IR individuati: tutti e due sulla piazzola 3
-- [ ] codici del telecomando
+- [x] codici del telecomando letti, [ir.json](wled/ir.json) pronto
 - [ ] configurazione WLED definitiva
 - [x] clip stampata e provata sul tubo: va bene, con un punto di colla
 - [ ] montaggio
@@ -30,7 +30,7 @@ Altro: [preset WLED](wled/presets.json) · [file di stampa 3D](stampa3d/) · [fo
 ## Cosa manca, in ordine
 
 1. **WLED:** applicare la [configurazione](docs/04-wled.md) e caricare [presets.json](wled/presets.json), poi fare le verifiche in fondo alla guida.
-2. **Telecomando:** leggere i 21 codici con l'ESP32 collegato al PC, creare `ir.json` e provarlo.
+2. **Telecomando:** caricare [ir.json](wled/ir.json) in WLED e provare i 21 tasti.
 3. **Montaggio:** foro da 5 mm, fili accorciati, condensatore da 470 µF, chiusura. Vedi [guida](docs/03-stampa-e-montaggio.md).
 4. **Taratura del bianco** con le tre strip montate: circa 1350 lux, mai oltre 1600.
 5. **Collaudo:** un'ora al massimo controllando le temperature, Wi-Fi a lampada chiusa, telecomando dal divano.
