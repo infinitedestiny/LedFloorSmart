@@ -9,7 +9,7 @@ Il file [wled/presets.json](../wled/presets.json) contiene i preset pronti. Cari
 1. *Security & Updates* → **Backup presets** e **Backup configuration**.
 2. *LED Preferences* come sotto, poi **Save**.
 3. *Security & Updates* → **Restore presets** con `wled/presets.json`. **Sostituisce tutti i preset esistenti.**
-4. *Time & Macros*: assegnare il preset 10 al touch.
+4. *Time & Macros*: assegnare il preset 10 al touch (serve anche se il touch non si usa, vedi [sotto](#touch)).
 5. Togliere e ridare corrente, poi fare le [verifiche](#verifiche).
 
 ## LED Preferences
@@ -92,6 +92,10 @@ Per modificarne uno: cambiare la lampada, poi risalvarlo **con lo stesso ID** e 
 
 ## Touch
 
+> **Stato: non in uso.** Sul banco il segnale arriva a WLED, ma attraverso la plastica del tappino il touch non risponde. La causa non è stata cercata: la lampada si comanda da Home Assistant e il touch verrà rivisto più avanti. Primo controllo da fare: se il disco di rame aderisce bene all'interno del tappino.
+>
+> Finché il filo su GPIO 1 resta collegato e il pulsante configurato, lasciare assegnato il preset 10: evita il ripristino accidentale descritto qui sotto.
+
 In *Time & Macros*, *Button Action Presets*: preset **10** per pressione **breve, lunga e doppia**, tutte e tre uguali. Serve per due motivi:
 
 - WLED reagisce subito, mentre di norma scarta gli impulsi sotto i 50 ms;
@@ -156,7 +160,7 @@ L'integrazione WLED di solito rileva la lampada da sola sulla stessa rete. RGB e
 ## Verifiche
 
 - [ ] dopo aver tolto e ridato corrente: lampada **spenta**, due segmenti con i loro nomi
-- [ ] un tocco: si accende il bianco caldo; un altro: si spegne
+- [ ] se si usa il touch, un tocco: si accende il bianco caldo; un altro: si spegne
 - [ ] preset 11: si accendono gli RGB e il bianco si spegne
 - [ ] preset 2: succede il contrario
 - [ ] preset 24: il fuoco sale dal basso

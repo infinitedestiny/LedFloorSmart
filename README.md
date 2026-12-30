@@ -1,6 +1,6 @@
 # LedFloorSmart
 
-Conversione a [WLED](https://kno.wled.ge/) della lampada da terra Livarno (LIDL) con 72 LED RGB indirizzabili e bianco caldo. Un ESP32-C3 SuperMini sostituisce il microcontrollore originale e riusa MOSFET, touch e ricevitori IR della scheda.
+Conversione a [WLED](https://kno.wled.ge/) della lampada da terra Livarno (LIDL) con 72 LED RGB indirizzabili e bianco caldo. Un ESP32-C3 SuperMini sostituisce il microcontrollore originale e riusa MOSFET e ricevitori IR della scheda. Il touch è collegato ma **per ora non in uso**: attraverso la plastica del tappino non risponde.
 
 ## La lampada
 
@@ -47,7 +47,8 @@ Altro: [preset WLED](wled/presets.json) · [telecomando](wled/ir.json) · [file 
 
 - [x] analisi della scheda e verifica col tester
 - [x] microcontrollore originale rimosso, fili saldati
-- [x] RGB, bianco caldo e touch comandati da WLED, sul banco
+- [x] RGB e bianco caldo comandati da WLED
+- [ ] touch: il segnale arriva a WLED sul banco, ma non funziona attraverso la plastica. **Rimandato**: la lampada si comanda da Home Assistant
 - [x] ricevitori IR individuati: tutti e due sulla piazzola 3
 - [x] configurazione WLED applicata, [preset](wled/presets.json) caricati
 - [x] telecomando originale funzionante con [ir.json](wled/ir.json)
@@ -60,7 +61,8 @@ Altro: [preset WLED](wled/presets.json) · [telecomando](wled/ir.json) · [file 
 1. **Montaggio:** foro da 5 mm, fili accorciati, condensatore da 470 µF, chiusura. Vedi [guida](docs/03-stampa-e-montaggio.md).
 2. **Taratura del bianco** con le tre strip montate: fattore al 40% al massimo, oltre solo misurando la corrente. Vedi [guida](docs/05-taratura-e-collaudo.md).
 3. **Collaudo:** un'ora al massimo controllando le temperature, Wi-Fi a lampada chiusa, telecomando dal divano.
-4. **Finitura:** punto di colla sulla clip, Home Assistant, blocco degli aggiornamenti con password, backup della configurazione.
+4. **Finitura:** punto di colla sulla clip, blocco degli aggiornamenti con password, backup della configurazione.
+5. **Più avanti, touch:** capire perché non risponde attraverso il tappino. Vedi [guida](docs/04-wled.md#touch).
 
 ## Avvertenze
 

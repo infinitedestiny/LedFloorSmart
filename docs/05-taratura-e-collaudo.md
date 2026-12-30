@@ -29,6 +29,6 @@ Bianco e RGB si sommano: evitare preset con entrambi al massimo.
 
 - [ ] un'ora a bianco massimo: cavo, contatti e parte alta al massimo tiepidi. Se scottano, spegnere e abbassare il limite
 - [ ] segnale Wi-Fi a lampada chiusa (pagina Info di WLED)
-- [ ] touch: un tocco, un solo cambio
+- [ ] touch: un tocco, un solo cambio (rimandato, [non in uso](04-wled.md#touch))
 - [ ] telecomando dal divano
-- [ ] dopo aver tolto e ridato corrente: spenta, pronta al tocco
+- [ ] dopo aver tolto e ridato corrente: spenta, pronta ai comandi

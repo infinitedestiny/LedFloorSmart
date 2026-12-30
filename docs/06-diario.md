@@ -48,7 +48,7 @@ A scheda alimentata: 3,3 V sul capo + di C8 e 3,3 V su U1.3 a riposo. Il percors
 | Funzione | Esito |
 |---|---|
 | Bianco caldo, GPIO3 | si accende; all'inizio sembrava guasto, mancava la scelta dell'effetto sul segmento |
-| Touch, GPIO1 | funziona; affidabilità su molti tocchi non ancora contata |
+| Touch, GPIO1 | funziona sul banco; **non risponde attraverso la plastica del tappino** (30/12/2026). Rimandato, si usa Home Assistant |
 | Segmenti | spariscono al riavvio: vanno salvati in un preset caricato all'avvio |
 | Telecomando, GPIO0 | ricevitori funzionanti: 21 tasti, 21 codici diversi letti il 26/12/2026 |
 

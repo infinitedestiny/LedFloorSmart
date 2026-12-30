@@ -8,7 +8,7 @@
 | `G` | `−` | massa |
 | `4` | `DO` | dati RGB |
 | `3` | U1 piazzola 7 | PWM bianco caldo |
-| `1` | U1 piazzola 1 | touch |
+| `1` | U1 piazzola 1 | touch, [per ora non in uso](04-wled.md#touch) |
 | `0` | U1 piazzola 3 | telecomando, entrambi i ricevitori |
 
 Tutti i pin sono sullo stesso lato del SuperMini. Condensatore da 470 µF / 10 V tra `VIN` e `−`, rispettando la polarità.

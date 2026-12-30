@@ -44,7 +44,7 @@ Con il ricevitore IR in alto, il pin 1 è in alto a destra, accanto al pallino. 
 
 | Pin | Funzione | Verifica |
 |---|---|---|
-| 1 | uscita touch | 0,1 V a riposo, breve impulso alto al tocco |
+| 1 | uscita touch | 0,1 V a riposo, breve impulso alto al tocco; [non risponde attraverso la plastica](04-wled.md#touch) |
 | 2 | alimentazione | 3,3 V |
 | 3 | uscita di entrambi i ricevitori IR | continuità con la gamba di uscita di tutti e due; 3,3 V a riposo |
 | 4 | massa | continuità con `−` |
