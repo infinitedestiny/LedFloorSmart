@@ -31,3 +31,5 @@ Non usare filamenti con carbonio o metallo: schermano il Wi-Fi.
 Misure: 23 mm di larghezza, 45 mm di altezza, sporge circa 12 mm dietro il tubo.
 
 **Prima stampa, 24/12/2026** (`tube_d` 17,8, `play` 0,25): la clip va abbastanza bene sul tubo, meglio con un punto di colla. Il coperchio si sfila un po' facilmente, ma è accettabile: si infila dall'alto, quindi a lampada in piedi il peso lo tiene chiuso.
+
+**Montaggio definitivo, 30/12/2026:** la clip stampata è montata sulla lampada, collaudo riuscito.

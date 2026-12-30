@@ -27,6 +27,10 @@ Bianco e RGB si sommano: evitare preset con entrambi al massimo.
 
 ## Collaudo
 
+**Esito, 30/12/2026:** lampada montata e collaudata, tutto funziona. Resta fuori il touch, non in uso. La corrente non risulta misurata: quelle sopra restano stime.
+
+Lista da seguire per chi rifà il lavoro:
+
 - [ ] un'ora a bianco massimo: cavo, contatti e parte alta al massimo tiepidi. Se scottano, spegnere e abbassare il limite
 - [ ] segnale Wi-Fi a lampada chiusa (pagina Info di WLED)
 - [ ] touch: un tocco, un solo cambio (rimandato, [non in uso](04-wled.md#touch))

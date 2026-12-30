@@ -56,11 +56,15 @@ Telecomando: 21 tasti, pila CR2025, etichetta "IAN 523763_2601", "14181605L-TR",
 
 ## Configurazione definitiva (26/12/2026)
 
-Applicate le impostazioni della [guida](04-wled.md) e caricati `presets.json` e `ir.json`: tutto funziona. Il bianco è ancora limitato al valore di partenza, in attesa della taratura.
+Applicate le impostazioni della [guida](04-wled.md) e caricati `presets.json` e `ir.json`: tutto funziona.
 
 ## Prova della clip (24/12/2026)
 
 Prima stampa: presa sul tubo abbastanza buona, da rinforzare con un punto di colla. Coperchio un po' lento, accettabile. Quote del modello lasciate invariate.
+
+## Montaggio e collaudo (30/12/2026): riusciti
+
+Foro nel pezzo nero e clip stampata: lampada montata, collaudata e in uso, comandata da Home Assistant. Unica funzione esclusa: il touch attraverso la plastica.
 
 ## Correzioni
 
