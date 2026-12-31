@@ -1,8 +1,8 @@
 # 4. Configurazione WLED
 
-Versione di riferimento: 16.0.1, installata da [install.wled.me](https://install.wled.me) con Chrome o Edge. Le voci sono quelle delle pagine di configurazione di questa versione.
+Versione sulla lampada: **16.1.0**. La prima installazione era la 16.0.1, fatta da [install.wled.me](https://install.wled.me) con Chrome o Edge. Le voci qui sotto sono state scritte sulla 16.0.1. Valori riletti dalla lampada montata il 31/12/2026.
 
-Il file [wled/presets.json](../wled/presets.json) contiene i preset pronti. Caricato e provato sulla lampada il 26/12/2026: funziona.
+Il file [wled/presets.json](../wled/presets.json) contiene i preset pronti. Provato sulla lampada il 26/12/2026; i preset 3 e 4 sono stati aggiunti dopo, copiati dalla lampada.
 
 ## Ordine consigliato
 
@@ -18,9 +18,9 @@ Il file [wled/presets.json](../wled/presets.json) contiene i preset pronti. Cari
 
 | Voce | Valore | Perché |
 |---|---|---|
-| Global brightness factor | **30%**, fino alla [taratura](05-taratura-e-collaudo.md) | unico limite che agisce sul bianco |
+| Global brightness factor | **50%** sulla lampada; per iniziare **30%**, vedi [taratura](05-taratura-e-collaudo.md) | unico limite che agisce sul bianco |
 | Enable automatic brightness limiter | sì | protegge l'alimentazione, solo per gli RGB |
-| Maximum PSU Current | **1000 mA** | lascia margine al bianco |
+| Maximum PSU Current | **1200 mA** | sotto gli 1,8 A dichiarati; vale solo per gli RGB |
 | Use per-output limiter | no | c'è una sola uscita digitale |
 | Make a segment for each output | sì | crea da solo i segmenti RGB e bianco |
 
@@ -77,6 +77,8 @@ Il numero finale è escluso. Il LED 0 è in alto: per effetti che salgono dal ba
 |---|---|---|
 | 1 | Avvio | prepara i segmenti e il bianco, **senza accendere** |
 | 2 | Bianco caldo | solo bianco |
+| 3 | Bianco pieno | solo bianco, **luminosità al massimo** |
+| 4 | Flusso viola | Flow, blu-viola-magenta, **luminosità al massimo** |
 | 10 | Touch | accende o spegne |
 | 11–18 | Rosso, Verde, Blu, Arancio, Verde chiaro, Azzurro, Giallo, Viola | colore fisso, bianco spento |
 | 20 | Cambio colore | Colorloop |
@@ -86,7 +88,7 @@ Il numero finale è escluso. Il LED 0 è in alto: per effetti che salgono dal ba
 | 24 | Fuoco | Fire 2012, dal basso verso l'alto |
 | 25 | Onde | Colorwaves |
 
-I preset non cambiano la luminosità scelta e **non accendono mai bianco e RGB insieme**, così l'assorbimento resta basso.
+Tranne il 3 e il 4, i preset non cambiano la luminosità scelta. Dopo il 3 o il 4 la barra resta al massimo anche per i preset successivi. **Nessuno accende bianco e RGB insieme**, così l'assorbimento resta più basso.
 
 Per modificarne uno: cambiare la lampada, poi risalvarlo **con lo stesso ID** e *Save segment bounds* spuntata. Nei preset 1 e 10 non va salvato lo stato corrente, altrimenti smettono di fare il loro lavoro.
 

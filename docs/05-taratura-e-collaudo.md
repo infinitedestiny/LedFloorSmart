@@ -18,7 +18,7 @@ Il fattore si moltiplica con la barra della luminosità di WLED, che all'accensi
 ## Taratura
 
 1. Tutte e tre le strip montate, preset 2 (solo bianco), barra al massimo.
-2. Senza misurare la corrente, **non superare il 40%**.
+2. Senza misurare la corrente, il limite prudente è **40%**.
 3. Per salire oltre, misurare la corrente con un tester USB tra caricatore e lampada: circa **1,5 A** con il solo bianco, mai oltre 1,8 A.
 
 Bianco e RGB si sommano: evitare preset con entrambi al massimo.
@@ -28,6 +28,8 @@ Bianco e RGB si sommano: evitare preset con entrambi al massimo.
 ## Collaudo
 
 **Esito, 30/12/2026:** lampada montata e collaudata, tutto funziona. Resta fuori il touch, non in uso. La corrente non risulta misurata: quelle sopra restano stime.
+
+**Valori in uso, riletti dalla lampada il 31/12/2026:** fattore **50%**, limitatore RGB 1200 mA. Il 50% è sopra il limite prudente: è una scelta fatta perché nelle prove la lampada va bene, non il risultato di una misura. Con la barra al massimo la stima è 2,5 A, oltre gli 1,8 A dichiarati; a metà barra è circa 0,6 A. Se cavo, contatti o parte alta scaldano, tornare al 40%.
 
 Lista da seguire per chi rifà il lavoro:
 

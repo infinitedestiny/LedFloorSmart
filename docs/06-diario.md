@@ -66,6 +66,21 @@ Prima stampa: presa sul tubo abbastanza buona, da rinforzare con un punto di col
 
 Foro nel pezzo nero e clip stampata: lampada montata, collaudata e in uso, comandata da Home Assistant. Unica funzione esclusa: il touch attraverso la plastica.
 
+## Configurazione riletta dalla lampada (31/12/2026)
+
+| Voce | Valore |
+|---|---|
+| WLED | 16.1.0; calcolo del PWM del bianco invariato rispetto alla 16.0.1 |
+| Global brightness factor | 50%, scelto dopo le prove |
+| Limitatore RGB | 1200 mA |
+| PWM del bianco | 4882 Hz (*Slowest*) |
+| Avvio | spenta, preset 1, luminosità 128 |
+| Wi-Fi a lampada montata | −64 dBm, segnale 72% |
+| Tempo dall'ultimo riavvio | quasi 40 ore |
+| Preset aggiunti | 3 "Bianco pieno", 4 "Flusso viola" |
+
+GPIO, segmenti, pulsante e `ir.json` corrispondono alla [guida](04-wled.md). La corrente resta non misurata.
+
 ## Correzioni
 
 - Per il touch era stata indicata una resistenza da 10 kΩ tra le piazzole 1 e 2: non va montata, spinge il segnale verso 3,3 V.

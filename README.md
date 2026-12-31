@@ -59,7 +59,7 @@ Altro: [preset WLED](wled/presets.json) · [telecomando](wled/ir.json) · [file 
 ## Più avanti
 
 - **Touch:** capire perché non risponde attraverso il tappino. Vedi [guida](docs/04-wled.md#touch).
-- **Corrente del bianco:** i valori nella [guida](docs/05-taratura-e-collaudo.md) sono stime, non misure. Per superare il 40% di fattore va prima misurata.
+- **Corrente del bianco:** i valori nella [guida](docs/05-taratura-e-collaudo.md) sono stime, non misure. La lampada è usata con il fattore al 50%, sopra il limite prudente del 40%.
 
 ## Avvertenze
 
